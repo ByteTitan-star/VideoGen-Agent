@@ -242,7 +242,7 @@ def _schedule_deferred_config_flush():
 
     threading.Thread(
         target=_run_deferred_config_flush,
-        name="mpt-config-flush",
+        name="vga-config-flush",
         daemon=True,
     ).start()
 
@@ -458,7 +458,7 @@ def _load_toml_config(config_path: str):
 
 
 def load_config():
-    # fix: IsADirectoryError: [Errno 21] Is a directory: '/MoneyPrinterTurbo/config.toml'
+    # fix: IsADirectoryError when config.toml path is a directory like '/VideoGenAgent/config.toml'
     if os.path.isdir(config_file):
         shutil.rmtree(config_file)
 

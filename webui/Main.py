@@ -1100,6 +1100,16 @@ def _render_task_table(filtered_tasks, key_prefix):
 
 def _render_task_manager_panel(tasks=None):
     tasks = tasks if tasks is not None else _collect_task_summaries()
+    processing_count = _count_processing_tasks(tasks or [])
+    st.markdown(
+        f"""
+        <div class="vga-panel-banner">
+            <div class="vga-panel-banner__title">{html.escape(tr("Task Manager Banner Title"))}</div>
+            <div class="vga-panel-banner__subtitle">{html.escape(tr("Task Manager Banner Subtitle").format(count=processing_count))}</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
     if not tasks:
         st.info(tr("No Tasks Yet"))
         return
@@ -2709,6 +2719,15 @@ def _render_key_backup_settings(panel):
 )
 def _render_settings_dialog():
     with st.container():
+        st.markdown(
+            f"""
+            <div class="vga-panel-banner">
+                <div class="vga-panel-banner__title">{html.escape(tr("Settings Banner Title"))}</div>
+                <div class="vga-panel-banner__subtitle">{html.escape(tr("Settings Banner Subtitle"))}</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
         # 历史 hide_config 只用于隐藏旧基础设置面板。改为固定设置入口后，该值
         # 不再有用户可见意义，统一迁移为 false，避免旧配置影响后续版本。
         _set_runtime_config("app", "hide_config", False)
