@@ -65,10 +65,9 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="auto",
     menu_items={
-        "About": "# VideoGen-Agent · 视频生成 Agent\n"
-        "Agent-oriented short-video workflow: topic → script → materials → "
-        "voice → subtitles → final cut.\n\n"
-        "Based on MoneyPrinterTurbo (MIT).",
+        "About": "# VideoGen-Agent\n"
+        "多阶段 AI 短视频生成 Agent 工作流：主题 → 脚本 → 素材 → 配音 → 字幕 → 成片。\n\n"
+        "https://github.com/ByteTitan-star/VideoGen-Agent",
     },
 )
 
@@ -91,7 +90,7 @@ locales = utils.load_locales(i18n_dir)
 DEFAULT_CHATTERBOX_BASE_URL = "http://127.0.0.1:4123/v1"
 DEFAULT_CHATTERBOX_MODEL = "chatterbox"
 DEFAULT_CHATTERBOX_VOICES = ["default-Female"]
-ONBOARDING_TOUR_KEY = "mpt-onboarding-v1"
+ONBOARDING_TOUR_KEY = "vga-onboarding-v1"
 CUSTOM_LLM_ENDPOINT_ID = "custom"
 VOICE_MODE_TTS = "tts"
 VOICE_MODE_UPLOAD = "upload"
@@ -147,12 +146,14 @@ _RUNTIME_CONFIG_SECTIONS = {
 }
 # 设置预设与密钥备份使用各自的文件标识。导入时先校验 schema 和版本，
 # 避免把任务记录、config.toml 或其它 JSON 误当成本功能的导出文件。
-SETTINGS_PRESET_SCHEMA = "moneyprinterturbo.settings-preset"
+SETTINGS_PRESET_SCHEMA = "videogen-agent.settings-preset"
 SETTINGS_PRESET_VERSION = 1
-SETTINGS_PRESET_FILE_NAME = "moneyprinterturbo-settings.json"
-KEY_BACKUP_SCHEMA = "moneyprinterturbo.key-backup"
+SETTINGS_PRESET_FILE_NAME = "videogen-agent-settings.json"
+KEY_BACKUP_SCHEMA = "videogen-agent.key-backup"
 KEY_BACKUP_VERSION = 1
-KEY_BACKUP_FILE_NAME = "moneyprinterturbo-keys.json"
+KEY_BACKUP_FILE_NAME = "videogen-agent-keys.json"
+LEGACY_SETTINGS_PRESET_SCHEMA = "moneyprinterturbo.settings-preset"
+LEGACY_KEY_BACKUP_SCHEMA = "moneyprinterturbo.key-backup"
 # 预设只描述生成参数。素材、配音和配乐都是本机文件路径，预设通常要在另一台
 # 机器或另一个容器里导入，带上这些路径只会指向不存在的文件。
 PRESET_EXCLUDED_PARAM_KEYS = frozenset(
@@ -1414,15 +1415,15 @@ def _dismiss_settings_dialog():
 
 def _render_brand(available_update: str | None = None):
     """渲染项目名称、当前版本和可选的更新入口。"""
+    project_repo = "https://github.com/ByteTitan-star/VideoGen-Agent"
+    tagline = html.escape(tr("Brand Tagline"))
     update_link = ""
     if available_update:
         update_label = html.escape(
             tr("Update Available").format(version=available_update)
         )
-        # Streamlit 会继续用 Markdown 解析传入的 HTML。这里保持链接为单行，
-        # 避免多行字符串的缩进被识别成代码块，导致页面直接显示 HTML 源码。
         update_link = (
-            '<a class="mpt-brand__update" '
+            '<a class="vga-brand__update" '
             f'href="{version_checker.LATEST_RELEASE_PAGE_URL}" '
             'target="_blank" rel="noopener noreferrer" '
             f'aria-label="{update_label}" title="{update_label}">'
@@ -1430,15 +1431,21 @@ def _render_brand(available_update: str | None = None):
         )
     st.markdown(
         f"""
-        <h1 class="mpt-brand">
-            <span class="mpt-brand__name">VideoGen-Agent</span>
-            <a class="mpt-brand__version"
-               href="https://github.com/harry0703/MoneyPrinterTurbo"
-               target="_blank"
-               rel="noopener noreferrer"
-               aria-label="Open upstream MoneyPrinterTurbo on GitHub"
-               title="Upstream project (MoneyPrinterTurbo)">v{html.escape(str(config.project_version))}</a>
-            {update_link}
+        <h1 class="vga-brand">
+            <span class="vga-brand__row">
+                <span class="vga-brand__mark" aria-hidden="true">VG</span>
+                <span class="vga-brand__text">
+                    <span class="vga-brand__name">{html.escape(config.project_name)}</span>
+                    <span class="vga-brand__tagline">{tagline}</span>
+                </span>
+                <a class="vga-brand__version"
+                   href="{project_repo}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Open VideoGen-Agent on GitHub"
+                   title="VideoGen-Agent on GitHub">v{html.escape(str(config.project_version))}</a>
+                {update_link}
+            </span>
         </h1>
         """,
         unsafe_allow_html=True,
@@ -1454,6 +1461,32 @@ def _render_pending_version_check():
         # 该刷新发生在后台请求完成之后，不会延迟初始页面的其它内容。
         st.rerun(scope="app")
     _render_brand()
+
+
+def _render_agent_pipeline():
+    """展示 Agent 工作流阶段，帮助用户理解端到端生成链路。"""
+    stages = (
+        ("📝", tr("Agent Stage Script")),
+        ("🎞️", tr("Agent Stage Material")),
+        ("🗣️", tr("Agent Stage Voice")),
+        ("📜", tr("Agent Stage Subtitle")),
+        ("🎬", tr("Agent Stage Compose")),
+        ("📤", tr("Agent Stage Publish")),
+    )
+    chips = []
+    for index, (icon, label) in enumerate(stages):
+        chips.append(
+            '<span class="vga-pipeline__stage">'
+            f'<span class="vga-pipeline__icon" aria-hidden="true">{icon}</span>'
+            f'<span class="vga-pipeline__label">{html.escape(label)}</span>'
+            "</span>"
+        )
+        if index < len(stages) - 1:
+            chips.append('<span class="vga-pipeline__arrow" aria-hidden="true">→</span>')
+    st.markdown(
+        f'<div class="vga-pipeline" role="list">{"".join(chips)}</div>',
+        unsafe_allow_html=True,
+    )
 
 
 def _render_top_bar():
@@ -2332,19 +2365,22 @@ def _build_key_backup_payload(config_sections, app_version):
     }
 
 
-def _load_transfer_payload(raw_bytes, schema, version):
+def _load_transfer_payload(raw_bytes, schema, version, legacy_schemas=()):
     """
     解析导出文件，并校验它确实来自本功能的同一版本。
 
     用户可能上传任意 JSON。这里只接受声明了正确 schema 和版本的文件，让错误
     提示停留在导入入口，而不是把无法识别的内容写进配置或控件状态。
     Windows 编辑器可能保存带 BOM 的 JSON，因此按 utf-8-sig 解码。
+    legacy_schemas 用于兼容旧版 MoneyPrinterTurbo 导出文件。
     """
     payload = json.loads(raw_bytes.decode("utf-8-sig"))
     if not isinstance(payload, dict):
         raise ValueError("exported file must contain a JSON object")
-    if payload.get("schema") != schema:
-        raise ValueError(f"unexpected schema: {payload.get('schema')!r}")
+    actual_schema = payload.get("schema")
+    allowed_schemas = {schema, *legacy_schemas}
+    if actual_schema not in allowed_schemas:
+        raise ValueError(f"unexpected schema: {actual_schema!r}")
     if payload.get("version") != version:
         raise ValueError(f"unsupported version: {payload.get('version')!r}")
     return payload
@@ -2357,7 +2393,12 @@ def _parse_key_backup(raw_bytes, config_sections):
     备份文件可以手工编辑，也可能来自更新的版本。未知分区或非密钥配置项一律
     忽略，避免通过导入功能改写与凭据无关的配置。
     """
-    payload = _load_transfer_payload(raw_bytes, KEY_BACKUP_SCHEMA, KEY_BACKUP_VERSION)
+    payload = _load_transfer_payload(
+        raw_bytes,
+        KEY_BACKUP_SCHEMA,
+        KEY_BACKUP_VERSION,
+        legacy_schemas=(LEGACY_KEY_BACKUP_SCHEMA,),
+    )
     keys = payload.get("keys")
     if not isinstance(keys, dict):
         raise ValueError("key backup file has no keys object")
@@ -2408,7 +2449,10 @@ def _parse_settings_preset(raw_bytes):
     的取值范围约束，非法预设在导入时就被拒绝，而不是在生成任务时才失败。
     """
     payload = _load_transfer_payload(
-        raw_bytes, SETTINGS_PRESET_SCHEMA, SETTINGS_PRESET_VERSION
+        raw_bytes,
+        SETTINGS_PRESET_SCHEMA,
+        SETTINGS_PRESET_VERSION,
+        legacy_schemas=(LEGACY_SETTINGS_PRESET_SCHEMA,),
     )
     preset_params = payload.get("params")
     if not isinstance(preset_params, dict):
@@ -3180,7 +3224,7 @@ def _render_loomloom_video_settings(params):
             st.session_state["loomloom_video_quote"] = quote_result
             st.session_state["loomloom_video_input_signature"] = input_signature
             st.session_state["loomloom_video_client_request_id"] = (
-                f"mpt-video-{uuid4()}"
+                f"vga-video-{uuid4()}"
             )
             st.session_state["loomloom_video_confirm_charge"] = False
             logger.info(
@@ -3476,7 +3520,7 @@ def _render_loomloom_script_generation(params):
                 st.session_state["loomloom_script_batch"] = batch
                 st.session_state["loomloom_script_quote"] = quote_result
                 st.session_state["loomloom_script_input_signature"] = input_signature
-                st.session_state["loomloom_client_request_id"] = f"mpt-{uuid4()}"
+                st.session_state["loomloom_client_request_id"] = f"vga-{uuid4()}"
                 st.session_state["loomloom_run_id"] = ""
                 st.session_state["loomloom_run_status"] = "quoted"
                 st.session_state["loomloom_run_error"] = ""
@@ -5954,6 +5998,7 @@ def _render_generation_controls(
 def _render_application():
     """按固定顺序渲染顶部栏、弹窗、生成表单和任务结果。"""
     _render_top_bar()
+    _render_agent_pipeline()
 
     if st.session_state.get("settings_dialog_open", False):
         _render_settings_dialog()

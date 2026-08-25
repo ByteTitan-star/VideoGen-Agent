@@ -1,4 +1,4 @@
-# MoneyPrinterTurbo configuration example.
+# VideoGen-Agent configuration example.
 # The app copies this file to config.toml on first run. Keep API keys and other
 # credentials in config.toml; do not commit your local config.toml.
 
@@ -10,6 +10,11 @@ log_level = "DEBUG"
 # Use 127.0.0.1 for local-only access. 0.0.0.0 listens on all network interfaces.
 listen_host = "0.0.0.0"
 listen_port = 8080
+
+# Project branding shown in API docs and logs.
+project_name = "VideoGen-Agent"
+project_description = "Agent-oriented AI short-video generation API"
+project_version = "1.0.0"
 
 [app]
 

@@ -1,3 +1,96 @@
+:root {
+    --vga-accent: #818cf8;
+    --vga-accent-strong: #6366f1;
+    --vga-accent-soft: rgba(129, 140, 248, 0.14);
+    --vga-surface: rgba(255, 255, 255, 0.04);
+    --vga-border: rgba(129, 140, 248, 0.22);
+    --vga-text-muted: rgba(226, 232, 240, 0.72);
+}
+
+.stApp {
+    background:
+        radial-gradient(circle at top left, rgba(99, 102, 241, 0.18), transparent 28%),
+        radial-gradient(circle at top right, rgba(14, 165, 233, 0.12), transparent 24%),
+        linear-gradient(180deg, #0b1020 0%, #111827 100%);
+}
+
+div[data-testid="stMainBlockContainer"] > div:first-child {
+    padding-top: 0.25rem;
+}
+
+.st-key-top_bar {
+    margin-bottom: 0.35rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--vga-border);
+    border-radius: 18px;
+    background: linear-gradient(
+        135deg,
+        rgba(21, 27, 46, 0.92) 0%,
+        rgba(15, 23, 42, 0.72) 100%
+    );
+    box-shadow: 0 18px 40px rgba(2, 6, 23, 0.28);
+}
+
+.vga-pipeline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.5rem;
+    margin: 0 0 1rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid rgba(129, 140, 248, 0.18);
+    border-radius: 14px;
+    background: rgba(129, 140, 248, 0.06);
+}
+
+.vga-pipeline__stage {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.65rem;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(129, 140, 248, 0.16);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.vga-pipeline__icon {
+    font-size: 0.95rem;
+    line-height: 1;
+}
+
+.vga-pipeline__label {
+    color: var(--vga-text-muted);
+}
+
+.vga-pipeline__arrow {
+    color: rgba(129, 140, 248, 0.72);
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+button[kind="primary"] {
+    border: 0 !important;
+    background: linear-gradient(
+        135deg,
+        var(--vga-accent-strong) 0%,
+        #4f46e5 100%
+    ) !important;
+    box-shadow: 0 10px 24px rgba(79, 70, 229, 0.28);
+}
+
+button[kind="primary"]:hover {
+    filter: brightness(1.05);
+}
+
+div[data-testid="stTabs"] button[aria-selected="true"] {
+    color: var(--vga-accent) !important;
+    border-bottom-color: var(--vga-accent) !important;
+}
+
 header[data-testid="stHeader"],
 div[data-testid="stToolbar"],
 div[data-testid="stDecoration"],
@@ -46,9 +139,8 @@ div[class*="st-key-voice_mode_control"] [role="radiogroup"] > button p {
     white-space: nowrap !important;
 }
 
-/* 顶部品牌区将项目名和弱化版本号放在同一基线。项目名称仍是页面唯一的 h1；
-   版本号本身作为项目链接，避免增加独立图标而干扰标题的视觉层级。 */
-.mpt-brand {
+/* 顶部品牌区：Logo + 名称/副标题 + 版本号 */
+.vga-brand {
     min-width: 0;
     margin: 0;
     padding: 0;
@@ -56,24 +148,54 @@ div[class*="st-key-voice_mode_control"] [role="radiogroup"] > button p {
     line-height: 1.15;
 }
 
-/* Streamlit 会在自定义 h1 内增加一层文本容器，实际的行内布局需要作用在
-   这层容器上，才能稳定控制项目名和版本号的间距。 */
-.mpt-brand > span:first-child {
+.vga-brand__row {
     display: flex;
-    align-items: baseline;
-    gap: 0.65rem;
+    align-items: center;
+    gap: 0.85rem;
     min-width: 0;
 }
 
-.mpt-brand__name {
+.vga-brand__mark {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #818cf8 0%, #4f46e5 100%);
+    box-shadow: 0 10px 24px rgba(79, 70, 229, 0.28);
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
+.vga-brand__text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 0.15rem;
     min-width: 0;
-    font-size: 2.75rem;
+}
+
+.vga-brand__name {
+    min-width: 0;
+    font-size: 1.75rem;
     font-weight: 700;
-    letter-spacing: 0;
+    letter-spacing: -0.02em;
     white-space: nowrap;
 }
 
-.mpt-brand__version {
+.vga-brand__tagline {
+    color: var(--vga-text-muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.vga-brand__version {
     flex: 0 0 auto;
     font-size: 1rem;
     font-weight: 600;
@@ -83,21 +205,21 @@ div[class*="st-key-voice_mode_control"] [role="radiogroup"] > button p {
     white-space: nowrap;
 }
 
-.mpt-brand__version:hover {
+.vga-brand__version:hover {
     color: inherit !important;
     opacity: 1;
     text-decoration: underline !important;
     text-underline-offset: 0.18em;
 }
 
-.mpt-brand__version:focus-visible {
-    outline: 2px solid rgba(255, 75, 75, 0.48);
+.vga-brand__version:focus-visible {
+    outline: 2px solid rgba(129, 140, 248, 0.48);
     outline-offset: 2px;
 }
 
 /* 新版本提醒只在确有正式版本更新时出现。使用文字链接而不是按钮或横幅，
    让它保持可发现性，同时不抢占项目标题和主要操作入口的视觉层级。 */
-.mpt-brand__update {
+.vga-brand__update {
     flex: 0 0 auto;
     font-size: 0.875rem;
     font-weight: 600;
@@ -106,25 +228,25 @@ div[class*="st-key-voice_mode_control"] [role="radiogroup"] > button p {
     white-space: nowrap;
 }
 
-.mpt-brand__update:hover {
+.vga-brand__update:hover {
     text-decoration: underline !important;
     text-underline-offset: 0.18em;
 }
 
-.mpt-brand__update:focus-visible {
-    outline: 2px solid rgba(255, 75, 75, 0.48);
+.vga-brand__update:focus-visible {
+    outline: 2px solid rgba(129, 140, 248, 0.48);
     outline-offset: 2px;
 }
 
 @media (prefers-color-scheme: dark) {
-    .mpt-brand__update {
+    .vga-brand__update {
         color: #ff6b6b !important;
     }
 }
 
 /* Streamlit 会自动给 h1 追加一个标题锚点。品牌区已有版本号项目链接，额外的
    标题锚点没有实际价值，因此只在这个标题内隐藏，避免窄屏出现多余图标。 */
-.mpt-brand > [data-testid="stHeaderActionElements"] {
+.vga-brand > [data-testid="stHeaderActionElements"] {
     display: none !important;
 }
 
@@ -137,38 +259,54 @@ div[class*="st-key-voice_mode_control"] [role="radiogroup"] > button p {
 }
 
 @media (max-width: 700px) {
-    .mpt-brand > span:first-child {
-        gap: 0.45rem;
+    .vga-brand__row {
+        gap: 0.55rem;
     }
 
-    .mpt-brand__name {
-        font-size: 1.875rem;
+    .vga-brand__mark {
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: 12px;
+        font-size: 0.8rem;
     }
 
-    .mpt-brand__version {
+    .vga-brand__name {
+        font-size: 1.35rem;
+    }
+
+    .vga-brand__tagline {
+        font-size: 0.75rem;
+    }
+
+    .vga-brand__version {
         font-size: 0.875rem;
     }
 
-    .mpt-brand__update {
+    .vga-brand__update {
         font-size: 0.75rem;
     }
 
 }
 
 @media (max-width: 480px) {
-    .mpt-brand > span:first-child {
-        gap: 0.35rem;
+    .vga-brand__row {
+        flex-wrap: wrap;
+        gap: 0.45rem;
     }
 
-    .mpt-brand__name {
-        font-size: 1.5rem;
+    .vga-brand__name {
+        font-size: 1.15rem;
     }
 
-    .mpt-brand__version {
+    .vga-brand__tagline {
+        font-size: 0.6875rem;
+    }
+
+    .vga-brand__version {
         font-size: 0.75rem;
     }
 
-    .mpt-brand__update {
+    .vga-brand__update {
         font-size: 0.6875rem;
     }
 
@@ -328,11 +466,11 @@ div[class*="st-key-task_row_"] button[kind="secondary"] p {
 
 /* 中等宽度下将四个设置面板调整为 2×2，避免每列过窄导致标签和按钮频繁换行。 */
 @media (min-width: 701px) and (max-width: 1100px) {
-    .mpt-brand__name {
-        font-size: 2.25rem;
+    .vga-brand__name {
+        font-size: 1.5rem;
     }
 
-    .mpt-brand__version {
+    .vga-brand__version {
         font-size: 0.875rem;
     }
 

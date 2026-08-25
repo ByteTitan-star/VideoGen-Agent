@@ -2,18 +2,66 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <title>VideoGen-Agent · 视频生成 Agent</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VideoGen-Agent API</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --accent: #818cf8;
+            --bg: #0b1020;
+            --card: #151b2e;
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Segoe UI", system-ui, sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(99, 102, 241, 0.18), transparent 28%),
+                linear-gradient(180deg, var(--bg), #111827);
+            color: var(--text);
+        }
+        main {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 4rem 1.5rem;
+        }
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 3rem;
+            height: 3rem;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #818cf8, #4f46e5);
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        h1 { margin: 0 0 0.5rem; font-size: 2rem; }
+        p { line-height: 1.7; color: var(--muted); }
+        a { color: var(--accent); }
+        .links { margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+        .links a {
+            padding: 0.65rem 1rem;
+            border: 1px solid rgba(129, 140, 248, 0.35);
+            border-radius: 10px;
+            text-decoration: none;
+            background: rgba(129, 140, 248, 0.08);
+        }
+    </style>
 </head>
 <body>
-<h1>VideoGen-Agent · 视频生成 Agent</h1>
-<p>
-    Agent 驱动的一站式 AI 短视频生成：主题/关键词 → 脚本 → 素材 → 配音 → 字幕 → 成片。
-</p>
-<p>
-    Agent-oriented short-video workflow: topic → script → materials → voice → subtitles → final cut.
-</p>
-<p>
-    Based on <a href="https://github.com/harry0703/MoneyPrinterTurbo">MoneyPrinterTurbo</a> (MIT).
-</p>
+<main>
+    <div class="logo">VG</div>
+    <h1>VideoGen-Agent</h1>
+    <p>多阶段 AI 短视频生成 Agent 工作流：主题 → 脚本 → 素材 → 配音 → 字幕 → 成片。</p>
+    <p>Multi-stage AI short-video agent workflow from topic to final cut.</p>
+    <div class="links">
+        <a href="/docs">API 文档 / Docs</a>
+        <a href="https://github.com/ByteTitan-star/VideoGen-Agent" target="_blank" rel="noopener">GitHub</a>
+    </div>
+</main>
 </body>
 </html>

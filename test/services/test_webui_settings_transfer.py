@@ -181,6 +181,19 @@ def test_settings_preset_accepts_file_without_video_subject():
     assert restored["font_size"] == 72
 
 
+def test_settings_preset_accepts_legacy_moneyprinterturbo_schema():
+    payload = {
+        "schema": "moneyprinterturbo.settings-preset",
+        "version": SETTINGS_PRESET_VERSION,
+        "params": {"video_subject": "legacy import", "font_size": 64},
+    }
+
+    restored = parse_settings_preset(_encode(payload))
+
+    assert restored["video_subject"] == "legacy import"
+    assert restored["font_size"] == 64
+
+
 def test_settings_preset_rejects_foreign_or_outdated_files():
     with pytest.raises(ValueError):
         parse_settings_preset(_encode({"schema": "something-else", "version": 1}))

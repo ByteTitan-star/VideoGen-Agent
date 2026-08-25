@@ -1,3 +1,5 @@
+> **注意：** 本リポジトリは [VideoGen-Agent](https://github.com/ByteTitan-star/VideoGen-Agent) にリブランドされました。最新ドキュメントは [README.md](README.md)（中文）と [README-en.md](README-en.md) を参照してください。以下は旧版 MoneyPrinterTurbo ドキュメントです。
+
 <div align="center">
 
 # MoneyPrinterTurbo 💸

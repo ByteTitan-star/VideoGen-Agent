@@ -1,20 +1,21 @@
 #!/usr/bin/env sh
 
-# If you could not download the model from the official site, you can use the mirror site.
-# Just remove the comment of the following line .
-# 如果你无法从官方网站下载模型，你可以使用镜像网站。
-# 只需要移除下面一行的注释即可。
-
-# export HF_ENDPOINT=https://hf-mirror.com
+# VideoGen-Agent WebUI launcher
 
 CURRENT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 export PYTHONPATH="$CURRENT_DIR${PYTHONPATH:+:$PYTHONPATH}"
 
-# 0.0.0.0 只能表示“监听所有网卡”，不适合作为浏览器访问地址。
-# macOS/Linux 下浏览器打开 http://0.0.0.0:8501 可能会经过代理或网关，
-# 最终出现 502。默认绑定并打开 127.0.0.1，与 Windows 启动脚本保持一致。
-MPT_WEBUI_HOST="${MPT_WEBUI_HOST:-127.0.0.1}"
-MPT_WEBUI_PORT="${MPT_WEBUI_PORT:-8501}"
+VGA_WEBUI_HOST="${VGA_WEBUI_HOST:-${MPT_WEBUI_HOST:-127.0.0.1}}"
+VGA_WEBUI_PORT="${VGA_WEBUI_PORT:-${MPT_WEBUI_PORT:-8501}}"
+MPT_WEBUI_HOST="$VGA_WEBUI_HOST"
+MPT_WEBUI_PORT="$VGA_WEBUI_PORT"
+
+echo ""
+echo " ========================================"
+echo "  VideoGen-Agent  WebUI"
+echo "  AI short-video agent workflow"
+echo " ========================================"
+echo ""
 
 if [ -x "$CURRENT_DIR/.venv/bin/python" ]; then
   PORT_CHECK_CMD="$CURRENT_DIR/.venv/bin/python"
@@ -69,11 +70,11 @@ fi
 
 MPT_WEBUI_PORT="$SELECTED_WEBUI_PORT"
 
-echo "***** WebUI address: http://$MPT_WEBUI_HOST:$MPT_WEBUI_PORT *****"
+echo "***** WebUI address: http://$VGA_WEBUI_HOST:$VGA_WEBUI_PORT *****"
 "$@" run "$CURRENT_DIR/webui/Main.py" \
-  --server.address="$MPT_WEBUI_HOST" \
-  --server.port="$MPT_WEBUI_PORT" \
-  --browser.serverAddress="$MPT_WEBUI_HOST" \
+  --server.address="$VGA_WEBUI_HOST" \
+  --server.port="$VGA_WEBUI_PORT" \
+  --browser.serverAddress="$VGA_WEBUI_HOST" \
   --browser.gatherUsageStats=False \
   --client.toolbarMode=minimal \
   --logger.hideWelcomeMessage=True \

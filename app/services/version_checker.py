@@ -1,4 +1,4 @@
-﻿"""检查是否存在可用的新正式版本（当前仍跟踪上游 MoneyPrinterTurbo 发布）。"""
+﻿"""检查 VideoGen-Agent 是否存在可用的新正式版本。"""
 
 import threading
 import time
@@ -12,10 +12,10 @@ from packaging.version import InvalidVersion, Version
 
 
 LATEST_RELEASE_API_URL: Final = (
-    "https://api.github.com/repos/harry0703/MoneyPrinterTurbo/releases/latest"
+    "https://api.github.com/repos/ByteTitan-star/VideoGen-Agent/releases/latest"
 )
 LATEST_RELEASE_PAGE_URL: Final = (
-    "https://github.com/harry0703/MoneyPrinterTurbo/releases/latest"
+    "https://github.com/ByteTitan-star/VideoGen-Agent/releases/latest"
 )
 # 更新检查只是辅助功能，网络异常不能明显拖慢本地 WebUI。连接与读取分别限制
 # 超时时间，既允许 GitHub 在普通网络下完成响应，也避免离线环境长时间等待。
@@ -23,7 +23,7 @@ RELEASE_CHECK_TIMEOUT: Final = (1.0, 2.0)
 RELEASE_CHECK_HEADERS: Final = {
     "Accept": "application/vnd.github+json",
     "X-GitHub-Api-Version": "2022-11-28",
-    "User-Agent": "VideoGenAgent-Version-Checker",
+    "User-Agent": "VideoGen-Agent-Version-Checker",
 }
 UPDATE_CHECK_CACHE_TTL_SECONDS: Final = 12 * 60 * 60
 
@@ -91,7 +91,7 @@ def get_available_update(current_version: str) -> str | None:
 
     normalized_latest_version = str(latest_version)
     logger.info(
-        "VideoGen-Agent update available (upstream): "
+        "VideoGen-Agent update available: "
         f"current={installed_version}, latest={normalized_latest_version}"
     )
     return normalized_latest_version
@@ -166,7 +166,7 @@ class AsyncUpdateChecker:
             worker = threading.Thread(
                 target=self._run_check,
                 args=(normalized_current_version,),
-                name="mpt-version-check",
+                name="vga-version-check",
                 daemon=True,
             )
             worker.start()

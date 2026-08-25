@@ -101,13 +101,13 @@ pip install -r requirements.txt
 .\webui.bat
 ```
 
-局域网访问可先执行：`set MPT_WEBUI_HOST=0.0.0.0`
+局域网访问可先执行：`set VGA_WEBUI_HOST=0.0.0.0`（仍兼容 `MPT_WEBUI_HOST`）
 
 **macOS / Linux**
 
 ```shell
 sh webui.sh
-# 或：MPT_WEBUI_HOST=0.0.0.0 sh webui.sh
+# 或：VGA_WEBUI_HOST=0.0.0.0 sh webui.sh
 ```
 
 浏览器打开 http://127.0.0.1:8501 （空白页时换 Chrome / Edge）

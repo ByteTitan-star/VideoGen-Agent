@@ -3,8 +3,9 @@ name: videogen-agent-video
 description: Use this skill whenever the user wants to create a finished video from a topic, title, idea, prompt, or script with VideoGen-Agent. Also use it when the user mentions VideoGen-Agent, MoneyPrinterTurbo, provides this Skill URL, asks an AI agent to install or configure the project, needs missing API keys identified, wants a failed generation repaired, or wants a generated MP4 located and delivered.
 compatibility: Requires an AI agent with terminal, network, filesystem, and long-running command support. Supports macOS and Windows and uses uv exclusively.
 metadata:
-  author: "harry0703@hotmail.com"
-  version: "1.3.2"
+  author: "ByteTitan-star"
+  version: "1.0.0"
+  repository: "https://github.com/ByteTitan-star/VideoGen-Agent"
   upstream: "https://github.com/harry0703/MoneyPrinterTurbo"
 ---
 
@@ -37,7 +38,7 @@ This is required on Windows because some agent terminal validators remove backsl
 If the client loaded only the remote `SKILL.md`, download the helper from the official repository to a temporary directory, then use that temporary directory as the command working directory:
 
 ```text
-https://raw.githubusercontent.com/harry0703/MoneyPrinterTurbo/main/docs/skill/mpt_agent.py
+https://raw.githubusercontent.com/ByteTitan-star/VideoGen-Agent/main/docs/skill/mpt_agent.py
 ```
 
 ### 2. Run the helper
@@ -85,7 +86,7 @@ RESULT_FILE=<absolute path>/latest-result.json
 If the terminal reports `exitCode=0` but truncates the output or returns a history-file reference without `MPT_RESULT`, do not infer failure and do not inspect old logs. Read this file once:
 
 ```text
-~/MoneyPrinterTurbo/.agent-logs/moneyprinterturbo-video/latest-result.json
+~/VideoGenAgent/.agent-logs/videogen-agent-video/latest-result.json
 ```
 
 Treat `status=completed` as success. Return only the absolute video path and a concise description, for example:
@@ -126,7 +127,7 @@ Use background mode only if the agent platform cannot wait for a foreground proc
 ## Scope
 
 - Support macOS and Windows only.
-- Use uv and the MoneyPrinterTurbo CLI only.
+- Use uv and the VideoGen-Agent CLI only.
 - Do not start Docker, WebUI, or API services.
 - Do not run multiple video jobs concurrently.
 - Pass additional video requirements after `--`. Run `cli.py --help` once only when an unfamiliar option must be verified.
