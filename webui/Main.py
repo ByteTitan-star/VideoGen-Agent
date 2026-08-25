@@ -1476,15 +1476,26 @@ def _render_agent_pipeline():
     chips = []
     for index, (icon, label) in enumerate(stages):
         chips.append(
-            '<span class="vga-pipeline__stage">'
+            '<span class="vga-pipeline__stage" role="listitem">'
+            f'<span class="vga-pipeline__index">{index + 1}</span>'
             f'<span class="vga-pipeline__icon" aria-hidden="true">{icon}</span>'
             f'<span class="vga-pipeline__label">{html.escape(label)}</span>'
             "</span>"
         )
         if index < len(stages) - 1:
             chips.append('<span class="vga-pipeline__arrow" aria-hidden="true">→</span>')
+    title = html.escape(tr("Agent Pipeline Title"))
+    subtitle = html.escape(tr("Agent Pipeline Subtitle"))
     st.markdown(
-        f'<div class="vga-pipeline" role="list">{"".join(chips)}</div>',
+        f"""
+        <section class="vga-pipeline" aria-label="{title}">
+            <div class="vga-pipeline__header">
+                <div class="vga-pipeline__title">{title}</div>
+                <div class="vga-pipeline__subtitle">{subtitle}</div>
+            </div>
+            <div class="vga-pipeline__stages" role="list">{"".join(chips)}</div>
+        </section>
+        """,
         unsafe_allow_html=True,
     )
 

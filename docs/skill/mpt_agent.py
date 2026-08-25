@@ -117,7 +117,7 @@ def ensure_project(root: Path) -> None:
 
     root.parent.mkdir(parents=True, exist_ok=True)
     log(f"first-time installation: downloading the official project to {root}")
-    with tempfile.TemporaryDirectory(prefix="mpt-install-") as temp_dir_value:
+    with tempfile.TemporaryDirectory(prefix="vga-install-") as temp_dir_value:
         temp_dir = Path(temp_dir_value)
         archive_path = temp_dir / "VideoGen-Agent.zip"
         request = urllib.request.Request(
@@ -197,15 +197,24 @@ def _parse_string_list(value: str) -> list[str]:
     return list(dict.fromkeys(str(item).strip() for item in parsed if str(item).strip()))
 
 
+def _env(*names: str) -> str:
+    """Prefer VideoGen-Agent env names, then legacy MoneyPrinterTurbo aliases."""
+    for name in names:
+        value = os.environ.get(name, "").strip()
+        if value:
+            return value
+    return ""
+
+
 def apply_environment_config(config_path: Path) -> None:
     """Write supplied credentials while logging field names only."""
-    provider = os.environ.get("MPT_LLM_PROVIDER", "").strip().lower()
+    provider = _env("VGA_LLM_PROVIDER", "MPT_LLM_PROVIDER").lower()
     if provider == "openai_compatible":
         provider = CUSTOM_OPENAI_PROVIDER
-    llm_key = os.environ.get("MPT_LLM_API_KEY", "").strip()
-    base_url = os.environ.get("MPT_LLM_BASE_URL", "").strip()
-    model_name = os.environ.get("MPT_LLM_MODEL_NAME", "").strip()
-    pexels_key = os.environ.get("MPT_PEXELS_API_KEY", "").strip()
+    llm_key = _env("VGA_LLM_API_KEY", "MPT_LLM_API_KEY")
+    base_url = _env("VGA_LLM_BASE_URL", "MPT_LLM_BASE_URL")
+    model_name = _env("VGA_LLM_MODEL_NAME", "MPT_LLM_MODEL_NAME")
+    pexels_key = _env("VGA_PEXELS_API_KEY", "MPT_PEXELS_API_KEY")
     if not any((provider, llm_key, base_url, model_name, pexels_key)):
         return
 
@@ -213,7 +222,7 @@ def apply_environment_config(config_path: Path) -> None:
     current_provider = _plain_config_value(text, "llm_provider") or "moonshot"
     provider = provider or current_provider
     changes: list[str] = []
-    if os.environ.get("MPT_LLM_PROVIDER", "").strip():
+    if _env("VGA_LLM_PROVIDER", "MPT_LLM_PROVIDER"):
         text = _replace_config_value(text, "llm_provider", provider)
         changes.append("llm_provider")
     if llm_key:
@@ -316,7 +325,7 @@ def missing_config(config_path: Path, cli_args: list[str]) -> tuple[str, list[st
 
 def report_missing_config(provider: str, missing: list[str]) -> int:
     """Tell the agent exactly which credentials must be requested."""
-    print("MPT_NEEDS_INPUT")
+    print("VGA_NEEDS_INPUT")
     print(f"LLM_PROVIDER={provider}")
     for field in missing:
         print(f"MISSING={field}")
@@ -343,7 +352,7 @@ def report_missing_config(provider: str, missing: list[str]) -> int:
 
 def report_invalid_pexels_config() -> int:
     """Request only a new Pexels key when every configured key is rejected."""
-    print("MPT_NEEDS_INPUT")
+    print("VGA_NEEDS_INPUT")
     print("INVALID=pexels_api_keys")
     print(f"PEXELS_API_KEY_URL={PEXELS_API_KEY_URL}")
     print(f"PEXELS_API_KEY_HELP_URL={PEXELS_API_KEY_HELP_URL}")
@@ -624,10 +633,10 @@ def main(argv: list[str] | None = None) -> int:
             root, args.subject, args.cli_args
         )
     except (OSError, SkillError, urllib.error.URLError, zipfile.BadZipFile) as exc:
-        print(f"MPT_ERROR={exc}", file=sys.stderr)
+        print(f"VGA_ERROR={exc}", file=sys.stderr)
         return 1
 
-    print("MPT_RESULT")
+    print("VGA_RESULT")
     for video in videos:
         print(f"VIDEO_FILE={video}")
     print(f"TASK_DIR={task_dir}")

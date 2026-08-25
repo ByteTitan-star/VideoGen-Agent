@@ -74,7 +74,7 @@ Do not use Docker, Conda, system pip, or a manually managed virtual environment.
 Successful output has this form:
 
 ```text
-MPT_RESULT
+VGA_RESULT
 VIDEO_FILE=<absolute path>/final-1.mp4
 TASK_DIR=<absolute path>/storage/tasks/<task_id>
 LOG_FILE=<absolute path>/run-<task_id>.log
@@ -83,7 +83,7 @@ RESULT_FILE=<absolute path>/latest-result.json
 
 `mpt_agent.py` emits `VIDEO_FILE` only after confirming that the file exists and is non-empty. Do not run another `ls`, `stat`, or file validation command.
 
-If the terminal reports `exitCode=0` but truncates the output or returns a history-file reference without `MPT_RESULT`, do not infer failure and do not inspect old logs. Read this file once:
+If the terminal reports `exitCode=0` but truncates the output or returns a history-file reference without `VGA_RESULT`, do not infer failure and do not inspect old logs. Read this file once:
 
 ```text
 ~/VideoGenAgent/.agent-logs/videogen-agent-video/latest-result.json
@@ -100,21 +100,23 @@ Summary: Chinese portrait video with voice-over, subtitles, and background music
 
 ### Exit code 10: request credentials once
 
-`MPT_NEEDS_INPUT` includes only the required fields, recommended LLM providers and signup links, custom OpenAI-compatible requirements, and the Pexels signup link. Ask only for the listed values and do not request credentials already found in `config.toml`.
+`VGA_NEEDS_INPUT` includes only the required fields, recommended LLM providers and signup links, custom OpenAI-compatible requirements, and the Pexels signup link. Ask only for the listed values and do not request credentials already found in `config.toml`.
 
 After the user responds, rerun the same foreground command with only the required environment variables:
 
 ```text
-MPT_LLM_PROVIDER
-MPT_LLM_API_KEY
-MPT_LLM_BASE_URL
-MPT_LLM_MODEL_NAME
-MPT_PEXELS_API_KEY
+VGA_LLM_PROVIDER
+VGA_LLM_API_KEY
+VGA_LLM_BASE_URL
+VGA_LLM_MODEL_NAME
+VGA_PEXELS_API_KEY
 ```
+
+Legacy `MPT_*` aliases are still accepted.
 
 ### Exit code 1: repair or report
 
-Use `MPT_ERROR` and `LOG_FILE` to repair a recoverable problem and retry once. Ask the user only if the repair requires a new API key. If the retry fails, report the failed stage, a short error, and the log path.
+Use `VGA_ERROR` and `LOG_FILE` to repair a recoverable problem and retry once. Ask the user only if the repair requires a new API key. If the retry fails, report the failed stage, a short error, and the log path.
 
 A terminal-tool path validation error is not a video-generation failure because the helper did not start. Correct the working directory and retry the relative command once. Never ask the user to copy `mpt_agent.py`, run commands manually, or confirm whether the agent should continue.
 

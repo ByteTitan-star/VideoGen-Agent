@@ -83,6 +83,17 @@ docker compose up
 - `docs/skill/SKILL.md`
 - `docs/skill/mpt_agent.py`
 
+## After You Start
+
+You should see:
+
+1. The **VG** brand bar with version  
+2. The **Agent pipeline**: Script → Material → Voice → Subtitle → Compose → Publish  
+3. Four settings cards: script / video / audio / subtitle  
+4. A prominent **Generate Video** primary button  
+
+Configure LLM and footage API keys under Settings on first run.
+
 ## License
 
 MIT — see [LICENSE](LICENSE). Upstream attribution in [NOTICE.md](NOTICE.md).

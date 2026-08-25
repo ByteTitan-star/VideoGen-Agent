@@ -56,6 +56,8 @@
     "Please Enter the Video Subject First": "请先填写视频主题",
     "Task Manager": "任务管理",
     "Brand Tagline": "多阶段 AI 短视频 Agent 工作流",
+    "Agent Pipeline Title": "Agent 生成链路",
+    "Agent Pipeline Subtitle": "主题进入后，六个 Agent 依次完成脚本、素材、配音、字幕、合成与可选发布",
     "Agent Stage Script": "脚本",
     "Agent Stage Material": "素材",
     "Agent Stage Voice": "配音",

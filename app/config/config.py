@@ -577,8 +577,11 @@ project_version = _cfg.get("project_version", __version__)
 reload_debug = False
 
 app["redis_host"] = os.getenv(
-    "MPT_APP_REDIS_HOST",
-    os.getenv("REDIS_HOST", app.get("redis_host", "localhost")),
+    "VGA_APP_REDIS_HOST",
+    os.getenv(
+        "MPT_APP_REDIS_HOST",
+        os.getenv("REDIS_HOST", app.get("redis_host", "localhost")),
+    ),
 )
 
 ffmpeg_path = app.get("ffmpeg_path", "")
