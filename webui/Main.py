@@ -58,6 +58,7 @@ from app.services import task as tm
 from app.services import version_checker
 from app.utils.logging_utils import configure_terminal_logger
 from app.utils import utils
+from webui.agent_progress import VGA_AGENT_STAGE_DEFS, resolve_agent_stage_statuses
 
 _FAVICON_PATH = Path(__file__).with_name("static") / "favicon.svg"
 _PAGE_ICON = str(_FAVICON_PATH) if _FAVICON_PATH.is_file() else "🎬"
@@ -1476,40 +1477,78 @@ def _render_pending_version_check():
     _render_brand()
 
 
-def _render_agent_pipeline():
-    """展示 Agent 工作流阶段，帮助用户理解端到端生成链路。"""
-    stages = (
-        ("📝", tr("Agent Stage Script")),
-        ("🎞️", tr("Agent Stage Material")),
-        ("🗣️", tr("Agent Stage Voice")),
-        ("📜", tr("Agent Stage Subtitle")),
-        ("🎬", tr("Agent Stage Compose")),
-        ("📤", tr("Agent Stage Publish")),
-    )
+_VGA_AGENT_STAGE_DEFS = VGA_AGENT_STAGE_DEFS
+
+
+def _resolve_agent_stage_statuses(task):
+    return resolve_agent_stage_statuses(task)
+
+
+def _render_agent_pipeline_block(title, subtitle, stage_statuses=None, modifier=""):
+    """渲染 Agent 阶段条，可选附带每阶段状态 class。"""
     chips = []
-    for index, (icon, label) in enumerate(stages):
+    stage_count = len(_VGA_AGENT_STAGE_DEFS)
+    for index, stage in enumerate(_VGA_AGENT_STAGE_DEFS):
+        status = None
+        if stage_statuses is not None:
+            status = stage_statuses[index]
+        status_class = f" vga-pipeline__stage--{status}" if status else ""
+        label = tr(stage["label_key"])
         chips.append(
-            '<span class="vga-pipeline__stage" role="listitem">'
+            '<span class="vga-pipeline__stage'
+            f'{status_class}" role="listitem">'
             f'<span class="vga-pipeline__index">{index + 1}</span>'
-            f'<span class="vga-pipeline__icon" aria-hidden="true">{icon}</span>'
+            f'<span class="vga-pipeline__icon" aria-hidden="true">{stage["icon"]}</span>'
             f'<span class="vga-pipeline__label">{html.escape(label)}</span>'
             "</span>"
         )
-        if index < len(stages) - 1:
+        if index < stage_count - 1:
             chips.append('<span class="vga-pipeline__arrow" aria-hidden="true">→</span>')
-    title = html.escape(tr("Agent Pipeline Title"))
-    subtitle = html.escape(tr("Agent Pipeline Subtitle"))
+
+    modifier_class = f" vga-pipeline--{modifier}" if modifier else ""
+    safe_title = html.escape(title)
+    safe_subtitle = html.escape(subtitle)
     st.markdown(
         f"""
-        <section class="vga-pipeline" aria-label="{title}">
+        <section class="vga-pipeline{modifier_class}" aria-label="{safe_title}">
             <div class="vga-pipeline__header">
-                <div class="vga-pipeline__title">{title}</div>
-                <div class="vga-pipeline__subtitle">{subtitle}</div>
+                <div class="vga-pipeline__title">{safe_title}</div>
+                <div class="vga-pipeline__subtitle">{safe_subtitle}</div>
             </div>
             <div class="vga-pipeline__stages" role="list">{"".join(chips)}</div>
         </section>
         """,
         unsafe_allow_html=True,
+    )
+
+
+def _render_agent_pipeline():
+    """展示 Agent 工作流阶段，帮助用户理解端到端生成链路。"""
+    _render_agent_pipeline_block(
+        tr("Agent Pipeline Title"),
+        tr("Agent Pipeline Subtitle"),
+    )
+
+
+def _render_agent_progress_pipeline(task):
+    """在生成过程中高亮当前 Agent 阶段。"""
+    statuses = _resolve_agent_stage_statuses(task)
+    active_labels = [
+        tr(stage["label_key"])
+        for stage, status in zip(_VGA_AGENT_STAGE_DEFS, statuses, strict=True)
+        if status == "active"
+    ]
+    progress = max(0, min(100, int((task or {}).get("progress", 0) or 0)))
+    current_stage = active_labels[0] if active_labels else tr("Agent Progress Waiting")
+    subtitle = tr("Agent Progress Subtitle").format(
+        progress=progress,
+        stage=current_stage,
+    )
+    _render_agent_pipeline_block(
+        tr("Agent Progress Title"),
+        subtitle,
+        stage_statuses=statuses,
+        modifier="live",
     )
 
 
@@ -1821,6 +1860,7 @@ def _render_generation_task_snapshot(task_id, task):
             tr("Generating Video"),
             f"{tr('Task Progress')}: {progress}%",
         )
+        _render_agent_progress_pipeline(task)
         st.progress(
             progress,
             text=f"{tr('Task Progress')}: {progress}%",
@@ -1836,6 +1876,7 @@ def _render_generation_task_snapshot(task_id, task):
             message,
             error,
         )
+        _render_agent_progress_pipeline(task)
         if error:
             st.error(f"{message}: {error}")
         else:
@@ -1855,6 +1896,7 @@ def _render_generation_task_snapshot(task_id, task):
         tr("Video Generation Completed"),
         tr("Compose Agent Success Detail"),
     )
+    _render_agent_progress_pipeline(task)
     st.success(tr("Video Generation Completed"))
     for warning in task.get("warnings") or []:
         if isinstance(warning, Mapping) and warning.get("code") == "sonilo_bgm_failed":

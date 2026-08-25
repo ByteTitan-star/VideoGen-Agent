@@ -107,6 +107,62 @@ div[data-testid="stMainBlockContainer"] > div:first-child {
     font-weight: 700;
 }
 
+.vga-pipeline--live {
+    border-color: rgba(56, 189, 248, 0.28);
+    background:
+        linear-gradient(135deg, rgba(14, 165, 233, 0.08), transparent 55%),
+        rgba(15, 23, 42, 0.72);
+}
+
+.vga-pipeline__stage--active {
+    border-color: rgba(56, 189, 248, 0.55);
+    background: rgba(14, 165, 233, 0.16);
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.12);
+}
+
+.vga-pipeline__stage--active .vga-pipeline__index {
+    background: linear-gradient(135deg, #38bdf8, #0284c7);
+}
+
+.vga-pipeline__stage--active .vga-pipeline__label {
+    color: #e0f2fe;
+}
+
+.vga-pipeline__stage--done {
+    border-color: rgba(52, 211, 153, 0.35);
+    background: rgba(16, 185, 129, 0.12);
+}
+
+.vga-pipeline__stage--done .vga-pipeline__index {
+    background: linear-gradient(135deg, #34d399, #059669);
+}
+
+.vga-pipeline__stage--done .vga-pipeline__label {
+    color: #d1fae5;
+}
+
+.vga-pipeline__stage--failed {
+    border-color: rgba(248, 113, 113, 0.45);
+    background: rgba(239, 68, 68, 0.14);
+}
+
+.vga-pipeline__stage--failed .vga-pipeline__index {
+    background: linear-gradient(135deg, #f87171, #dc2626);
+}
+
+.vga-pipeline__stage--failed .vga-pipeline__label {
+    color: #fecaca;
+}
+
+.vga-pipeline__stage--pending {
+    opacity: 0.72;
+}
+
+.vga-pipeline__stage--idle {
+    opacity: 0.55;
+    border-style: dashed;
+}
+
 /* 四个主设置面板做成轻卡片，拉开与上游默认扁平布局的差异。 */
 div[class*="st-key-main_settings_grid"]
     > div[data-testid="stLayoutWrapper"]

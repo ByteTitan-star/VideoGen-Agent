@@ -101,8 +101,9 @@ You should see:
 
 1. The **VG** brand bar with version  
 2. The **Agent pipeline**: Script → Material → Voice → Subtitle → Compose → Publish  
-3. Four settings cards: script / video / audio / subtitle  
-4. A prominent **Generate Video** primary button  
+3. **Live Agent progress** highlighting the current stage while a task runs  
+4. Four settings cards: script / video / audio / subtitle  
+5. A prominent **Generate Video** primary button  
 
 Configure LLM and footage API keys under Settings on first run.
 
