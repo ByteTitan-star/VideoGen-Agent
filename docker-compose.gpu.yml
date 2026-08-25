@@ -1,4 +1,4 @@
-# GPU override file
+﻿# GPU override file
 # Usage: docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d
 #
 # Prerequisites:

@@ -1,5 +1,5 @@
-#!/usr/bin/env python3
-"""Cross-platform installation and video generation for the MoneyPrinterTurbo Skill."""
+﻿#!/usr/bin/env python3
+"""Cross-platform installation and video generation for the VideoGen-Agent Skill."""
 
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ from pathlib import Path
 PROJECT_ARCHIVE_URL = (
     "https://github.com/harry0703/MoneyPrinterTurbo/archive/refs/heads/main.zip"
 )
-DEFAULT_ROOT = Path.home() / "MoneyPrinterTurbo"
+DEFAULT_ROOT = Path.home() / "VideoGenAgent"
 DEFAULT_VOICE_NAME = "zh-CN-XiaoxiaoNeural-Female"
 NEEDS_INPUT_EXIT_CODE = 10
 SUPPORTED_SOURCES = {"pexels", "pixabay", "coverr", "local"}
@@ -68,19 +68,19 @@ class SkillError(RuntimeError):
 
 def log(message: str) -> None:
     """Flush concise progress so the agent knows the long-running job started."""
-    print(f"[MoneyPrinterTurbo] {message}", flush=True)
+    print(f"[VideoGen-Agent] {message}", flush=True)
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Install MoneyPrinterTurbo and generate a final video from a topic."
+        description="Install VideoGen-Agent and generate a final video from a topic."
     )
     parser.add_argument("--subject", required=True, help="video topic")
     parser.add_argument(
         "--root",
         type=Path,
         default=DEFAULT_ROOT,
-        help=f"MoneyPrinterTurbo installation directory (default: {DEFAULT_ROOT})",
+        help=f"VideoGen-Agent installation directory (default: {DEFAULT_ROOT})",
     )
     parser.add_argument(
         "cli_args",

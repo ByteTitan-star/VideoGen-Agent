@@ -1,4 +1,4 @@
-{
+﻿{
   "Language": "Deutsch",
   "Translation": {
     "Login Required": "Anmeldung erforderlich",
@@ -261,7 +261,7 @@
     "Export Settings": "Einstellungen exportieren",
     "Import Settings": "Einstellungen importieren",
     "Settings Preset Imported": "Einstellungen wurden importiert.",
-    "Settings Preset Import Failed": "Diese Datei ist keine gültige MoneyPrinterTurbo-Einstellungsvorlage.",
+    "Settings Preset Import Failed": "Diese Datei ist keine gültige VideoGen-Agent-Einstellungsvorlage.",
     "Key Backup Tab": "Schlüssel-Backup",
     "Key Backup Help": "Exportieren Sie alle in den Einstellungen gespeicherten API-Schlüssel als JSON-Datei und importieren Sie diese auf einem anderen Rechner oder nach einer Neuinstallation.",
     "Key Backup Warning": "Die exportierte Datei speichert Ihre API-Schlüssel im Klartext. Bewahren Sie sie sicher auf und geben Sie sie nicht weiter.",
@@ -269,7 +269,7 @@
     "Export Keys": "Schlüssel exportieren",
     "Import Keys": "Schlüssel importieren",
     "Keys Restored": "{count} Schlüssel wurden wiederhergestellt.",
-    "Key Restore Failed": "Diese Datei ist kein gültiges MoneyPrinterTurbo-Schlüssel-Backup.",
+    "Key Restore Failed": "Diese Datei ist kein gültiges VideoGen-Agent-Schlüssel-Backup.",
     "Video Cache Directory": "Cache-Verzeichnis für Online-Videomaterial",
     "Cache File Count": "Cache-Dateien",
     "Cache Total Size": "Speicherbelegung",

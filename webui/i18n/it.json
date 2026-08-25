@@ -1,4 +1,4 @@
-{
+﻿{
   "Language": "Italiano",
   "Translation": {
     "Login Required": "Accesso richiesto",
@@ -266,7 +266,7 @@
     "Export Keys": "Esporta chiavi",
     "Import Keys": "Importa chiavi",
     "Keys Restored": "Ripristinate {count} chiavi.",
-    "Key Restore Failed": "Questo file non è un backup delle chiavi MoneyPrinterTurbo valido.",
+    "Key Restore Failed": "Questo file non è un backup delle chiavi VideoGen-Agent valido.",
     "Video Cache Directory": "Posizione della cache",
     "Cache File Count": "File in cache",
     "Cache Total Size": "Spazio su disco",

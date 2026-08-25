@@ -1,6 +1,7 @@
-# MoneyPrinterTurbo Test Directory
+﻿# VideoGen-Agent Test Directory
 
-This directory contains unit tests for the **MoneyPrinterTurbo** project.
+This directory contains unit tests for **VideoGen-Agent**
+(derived from MoneyPrinterTurbo).
 
 ## Directory Structure
 

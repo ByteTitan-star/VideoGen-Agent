@@ -1,4 +1,4 @@
-{
+﻿{
   "Language": "English",
   "Translation": {
     "Login Required": "Login Required",
@@ -277,7 +277,7 @@
     "Export Settings": "Export Settings",
     "Import Settings": "Import Settings",
     "Settings Preset Imported": "Settings imported.",
-    "Settings Preset Import Failed": "This file is not a valid MoneyPrinterTurbo settings preset.",
+    "Settings Preset Import Failed": "This file is not a valid VideoGen-Agent settings preset.",
     "Key Backup Tab": "Key Backup",
     "Key Backup Help": "Export every API key saved in the settings to a JSON file, then import it to restore the keys on another machine or after a reinstall.",
     "Key Backup Warning": "The exported file stores your API keys as plain text. Keep it private and do not share it.",
@@ -285,7 +285,7 @@
     "Export Keys": "Export Keys",
     "Import Keys": "Import Keys",
     "Keys Restored": "Restored {count} keys.",
-    "Key Restore Failed": "This file is not a valid MoneyPrinterTurbo key backup.",
+    "Key Restore Failed": "This file is not a valid VideoGen-Agent key backup.",
     "Video Cache Directory": "Cache location",
     "Cache File Count": "Cached Files",
     "Cache Total Size": "Disk Usage",
@@ -353,12 +353,12 @@
     "llm_provider_tips.ollama.docker_hint": "\n  > Container environment detected. If Base Url is empty, `http://host.docker.internal:11434/v1` is used by default.\n",
     "llm_provider_tips.openai": "##### OpenAI Configuration\n- **API Key**: create one on the [OpenAI Platform]({api_key_url})\n- **Base Url**: defaults to `{default_base_url}`; enter another endpoint when using a compatible service\n- **Model Name**: defaults to `{default_model}`; you can also enter another model ID available to your account\n> Accessing the official service may require a network proxy in some regions",
     "llm_provider_tips.anthropic": "##### Anthropic Claude Configuration\n- **API Key**: create one in the [Claude Console]({api_key_url})\n- **Base Url**: defaults to `{default_base_url}`, the OpenAI-compatible endpoint provided by Anthropic\n- **Model Name**: defaults to `{default_model}`; you can also enter another Claude model ID available to your account",
-    "llm_provider_tips.shengsuanyun": "##### Shengsuan Cloud Configuration\n- **API Key**: register and create one through the [Shengsuan Cloud API Key page]({api_key_url}); new MoneyPrinterTurbo users can receive a CNY 10 token voucher\n- **Base Url**: defaults to `{default_base_url}`\n- **Model Name**: defaults to `{default_model}`; [view the model list](https://global.modelmesh.info/model)\n\nWhen selected, LoomLoom script and video generation automatically reuse this API Key.",
+    "llm_provider_tips.shengsuanyun": "##### Shengsuan Cloud Configuration\n- **API Key**: register and create one through the [Shengsuan Cloud API Key page]({api_key_url}); new VideoGen-Agent users can receive a CNY 10 token voucher\n- **Base Url**: defaults to `{default_base_url}`\n- **Model Name**: defaults to `{default_model}`; [view the model list](https://global.modelmesh.info/model)\n\nWhen selected, LoomLoom script and video generation automatically reuse this API Key.",
     "llm_provider_tips.aihubmix": "##### AIHubMix Configuration\n- **API Key**: create one in the [AIHubMix console]({api_key_url})\n- **Base Url**: defaults to `{default_base_url}`\n- **Model Name**: defaults to `{default_model}`; you can also enter another supported model ID",
     "llm_provider_tips.aimlapi": "##### AIML API Configuration\n- **API Key**: create one at [AIML API]({api_key_url})\n- **Base Url**: defaults to `{default_base_url}`\n- **Model Name**: defaults to `{default_model}`; you can also enter another supported model ID",
     "llm_provider_tips.evolink": "##### EvoLink Configuration\n- **API Key**: create one on [EvoLink]({api_key_url})\n- **Base Url**: defaults to `{default_base_url}`\n- **Model Name**: defaults to `{default_model}`; you can also enter another supported model ID",
     "llm_provider_tips.volcengine": "##### VolcEngine Ark Configuration\n- **API Key**: create one in the Ark console; [register on VolcEngine]({api_key_url})\n- **Base Url**: defaults to `{default_base_url}`\n- **Model Name**: defaults to `{default_model}`; make sure the model is enabled in your Ark account",
-    "llm_provider_tips.moonshot": "##### Kimi / Moonshot Configuration\n- **API Key**: register through the [MoneyPrinterTurbo link (10% bonus API credit on your first top-up)]({api_key_url}) and create one in the console\n- **Base Url**: defaults to `{default_base_url}`\n- **Model Name**: defaults to `{default_model}`; see the [model list]({model_docs_url})\n\nWhy recommended:\n- **Fits the video creation workflow**: helps generate scripts, extract stock-footage search keywords, and improve final footage relevance\n- **Strong long-context capability**: useful for longer topics, batch scripts, and complex prompts\n- **Exclusive offer for new users**: receive bonus API credit equal to 10% of the first successful top-up, up to CNY 1,000; offer ends September 30, 2026",
+    "llm_provider_tips.moonshot": "##### Kimi / Moonshot Configuration\n- **API Key**: register through the [VideoGen-Agent link (10% bonus API credit on your first top-up)]({api_key_url}) and create one in the console\n- **Base Url**: defaults to `{default_base_url}`\n- **Model Name**: defaults to `{default_model}`; see the [model list]({model_docs_url})\n\nWhy recommended:\n- **Fits the video creation workflow**: helps generate scripts, extract stock-footage search keywords, and improve final footage relevance\n- **Strong long-context capability**: useful for longer topics, batch scripts, and complex prompts\n- **Exclusive offer for new users**: receive bonus API credit equal to 10% of the first successful top-up, up to CNY 1,000; offer ends September 30, 2026",
     "llm_provider_tips.oneapi": "##### OneAPI Configuration\n- **API Key**: create one in your own OneAPI deployment; see the [OneAPI project]({api_key_url})\n- **Base Url**: required; enter the OneAPI service endpoint\n- **Model Name**: required; enter a model ID configured in OneAPI",
     "llm_provider_tips.qwen": "##### Qwen Configuration\n- **API Key**: create one on [DashScope]({api_key_url})\n- **Base Url**: not required\n- **Model Name**: defaults to `{default_model}`; see the [model list](https://help.aliyun.com/zh/dashscope/developer-reference/model-introduction#3ef6d0bcf91wy)",
     "llm_provider_tips.azure": "##### Azure OpenAI Configuration\n- **API Key**: obtain one from the [Azure Portal]({api_key_url})\n- **Base Url**: required; enter the Azure OpenAI endpoint, such as `https://<resource>.openai.azure.com`\n- **Model Name**: enter the Deployment Name; see the [deployment guide](https://learn.microsoft.com/azure/ai-services/openai/how-to/create-resource)",
