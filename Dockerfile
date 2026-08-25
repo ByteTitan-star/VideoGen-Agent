@@ -1,4 +1,5 @@
-﻿# Use an official Python runtime as a parent image
+﻿# VideoGen-Agent Docker image
+# Agent-oriented AI short-video generation (derived from MoneyPrinterTurbo, MIT)
 FROM python:3.11-slim-bullseye
 
 # Set the working directory in the container
@@ -6,6 +7,11 @@ WORKDIR /VideoGenAgent
 
 # 设置/VideoGenAgent目录权限为777
 RUN chmod 777 /VideoGenAgent
+
+LABEL org.opencontainers.image.title="VideoGen-Agent" \
+      org.opencontainers.image.description="Multi-stage AI short-video agent workflow" \
+      org.opencontainers.image.source="https://github.com/ByteTitan-star/VideoGen-Agent" \
+      org.opencontainers.image.licenses="MIT"
 
 ENV PYTHONPATH="/VideoGenAgent"
 

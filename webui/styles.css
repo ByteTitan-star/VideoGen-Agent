@@ -130,6 +130,61 @@ div[data-testid="stSidebar"] > div:first-child {
     border-right: 1px solid rgba(129, 140, 248, 0.14);
 }
 
+.vga-sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0.25rem 0 0.85rem;
+}
+
+.vga-sidebar-brand__mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #818cf8 0%, #4f46e5 100%);
+    box-shadow: 0 8px 18px rgba(79, 70, 229, 0.28);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
+.vga-sidebar-brand__name {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.vga-sidebar-brand__version {
+    margin-top: 0.15rem;
+    color: var(--vga-text-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.vga-footer {
+    margin-top: 1.5rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid rgba(129, 140, 248, 0.16);
+    border-radius: 14px;
+    background: rgba(15, 23, 42, 0.42);
+    color: var(--vga-text-muted);
+    font-size: 0.82rem;
+    line-height: 1.5;
+}
+
+.vga-footer a {
+    color: #a5b4fc !important;
+    text-decoration: none !important;
+}
+
+.vga-footer a:hover {
+    text-decoration: underline !important;
+}
+
 button[kind="primary"] {
     border: 0 !important;
     background: linear-gradient(

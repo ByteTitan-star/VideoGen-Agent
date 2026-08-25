@@ -59,11 +59,14 @@ from app.services import version_checker
 from app.utils.logging_utils import configure_terminal_logger
 from app.utils import utils
 
+_FAVICON_PATH = Path(__file__).with_name("static") / "favicon.svg"
+_PAGE_ICON = str(_FAVICON_PATH) if _FAVICON_PATH.is_file() else "🎬"
+
 st.set_page_config(
     page_title="VideoGen-Agent",
-    page_icon="🎬",
+    page_icon=_PAGE_ICON,
     layout="wide",
-    initial_sidebar_state="auto",
+    initial_sidebar_state="expanded",
     menu_items={
         "About": "# VideoGen-Agent\n"
         "多阶段 AI 短视频生成 Agent 工作流：主题 → 脚本 → 素材 → 配音 → 字幕 → 成片。\n\n"
@@ -1498,6 +1501,47 @@ def _render_agent_pipeline():
         """,
         unsafe_allow_html=True,
     )
+
+
+def _render_sidebar_about():
+    """在侧栏展示项目定位、Agent 阶段与仓库入口。"""
+    with st.sidebar:
+        st.markdown(
+            f"""
+            <div class="vga-sidebar-brand">
+                <div class="vga-sidebar-brand__mark" aria-hidden="true">VG</div>
+                <div>
+                    <div class="vga-sidebar-brand__name">{html.escape(config.project_name)}</div>
+                    <div class="vga-sidebar-brand__version">v{html.escape(str(config.project_version))}</div>
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+        st.caption(tr("Brand Tagline"))
+        st.markdown(f"**{tr('About Sidebar Title')}**")
+        st.write(tr("About Sidebar Body"))
+        st.markdown(
+            "- "
+            + " → ".join(
+                [
+                    tr("Agent Stage Script"),
+                    tr("Agent Stage Material"),
+                    tr("Agent Stage Voice"),
+                    tr("Agent Stage Subtitle"),
+                    tr("Agent Stage Compose"),
+                    tr("Agent Stage Publish"),
+                ]
+            )
+        )
+        st.link_button(
+            tr("Open GitHub Repository"),
+            "https://github.com/ByteTitan-star/VideoGen-Agent",
+            use_container_width=True,
+        )
+        with st.expander(tr("Quick Start Tips"), expanded=False):
+            st.markdown(tr("Quick Start Tips Body"))
+        st.caption(tr("About Sidebar Attribution"))
 
 
 def _render_top_bar():
@@ -6007,7 +6051,8 @@ def _render_generation_controls(
 
 
 def _render_application():
-    """按固定顺序渲染顶部栏、弹窗、生成表单和任务结果。"""
+    """按固定顺序渲染侧栏、顶部栏、弹窗、生成表单和任务结果。"""
+    _render_sidebar_about()
     _render_top_bar()
     _render_agent_pipeline()
 
@@ -6057,6 +6102,17 @@ def _render_application():
     # 如果后台任务正在使用配置，配置层会在任务结束时自动应用并落盘最新值。
     if not generation_submitted:
         _save_runtime_config()
+
+    st.markdown(
+        f"""
+        <footer class="vga-footer">
+            <strong>VideoGen-Agent</strong>
+            · {html.escape(tr("Brand Tagline"))}
+            · <a href="https://github.com/ByteTitan-star/VideoGen-Agent" target="_blank" rel="noopener noreferrer">{html.escape(tr("Open GitHub Repository"))}</a>
+        </footer>
+        """,
+        unsafe_allow_html=True,
+    )
 
 
 _render_application()

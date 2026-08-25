@@ -1,4 +1,4 @@
-﻿{
+{
   "Language": "English",
   "Translation": {
     "Login Required": "Login Required",
@@ -64,6 +64,12 @@
     "Agent Stage Subtitle": "Subtitle",
     "Agent Stage Compose": "Compose",
     "Agent Stage Publish": "Publish",
+    "About Sidebar Title": "About this project",
+    "About Sidebar Body": "VideoGen-Agent turns short-video creation into an explainable agent pipeline: configurable and reusable from topic to final cut.",
+    "About Sidebar Attribution": "Derived from MoneyPrinterTurbo (MIT) with upstream attribution retained.",
+    "Open GitHub Repository": "Open GitHub repository",
+    "Quick Start Tips": "Quick start",
+    "Quick Start Tips Body": "1. Open Settings and configure an LLM API key  \n2. Enter a video topic or script  \n3. Choose footage source and voice  \n4. Click Generate Video and wait for the final cut",
     "Update Available": "Update available: v{version}",
     "No Tasks Yet": "No tasks yet",
     "No Tasks Match Filter": "No tasks match the selected filter",
