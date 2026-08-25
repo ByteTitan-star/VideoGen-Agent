@@ -27,6 +27,18 @@ VideoGen-Agent is a branded derivative of [MoneyPrinterTurbo](https://github.com
 
 ## Screenshots
 
+Current WebUI branding:
+
+| Area | What you see |
+| --- | --- |
+| Top bar | VG logo, project name, version, task manager / settings |
+| Agent pipeline | Script → Material → Voice → Subtitle → Compose → Publish |
+| Four panels | Script / Material / Voice / Subtitle Agent headers |
+| Result area | Compose Agent status banner |
+| Sidebar | About, quick start, GitHub link |
+
+Upstream screenshots are kept only as feature references:
+
 ![](docs/webui.jpg)
 
 ## Features

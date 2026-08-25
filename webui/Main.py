@@ -1779,17 +1779,38 @@ def _render_generation_logs(task_id):
     st.code("\n".join(log_records))
 
 
+def _render_result_banner(status: str, title: str, detail: str = ""):
+    """渲染生成结果区顶部状态条。"""
+    detail_html = (
+        f'<div class="vga-result__detail">{html.escape(detail)}</div>' if detail else ""
+    )
+    st.markdown(
+        f"""
+        <section class="vga-result vga-result--{html.escape(status)}" aria-live="polite">
+            <div class="vga-result__badge">{html.escape(tr("Compose Agent Badge"))}</div>
+            <div class="vga-result__title">{html.escape(title)}</div>
+            {detail_html}
+        </section>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
 def _render_generation_task_snapshot(task_id, task):
     """根据状态存储中的快照渲染进度、失败原因或最终成片。"""
     if not task:
-        st.info(tr("Generating Video"))
+        _render_result_banner("running", tr("Generating Video"))
         _render_generation_logs(task_id)
         return
 
     state = _normalize_task_state(task.get("state"))
     progress = max(0, min(100, int(task.get("progress", 0) or 0)))
     if state == const.TASK_STATE_PROCESSING:
-        st.info(tr("Generating Video"))
+        _render_result_banner(
+            "running",
+            tr("Generating Video"),
+            f"{tr('Task Progress')}: {progress}%",
+        )
         st.progress(
             progress,
             text=f"{tr('Task Progress')}: {progress}%",
@@ -1800,16 +1821,30 @@ def _render_generation_task_snapshot(task_id, task):
     if state == const.TASK_STATE_FAILED:
         error = str(task.get("error") or "").strip()
         message = tr("Video Generation Failed")
-        st.error(f"{message}: {error}" if error else message)
+        _render_result_banner(
+            "failed",
+            message,
+            error,
+        )
+        if error:
+            st.error(f"{message}: {error}")
+        else:
+            st.error(message)
         _render_generation_logs(task_id)
         return
 
     video_files = task.get("videos") or []
     if state != const.TASK_STATE_COMPLETE or not video_files:
+        _render_result_banner("failed", tr("Video Generation Failed"))
         st.error(tr("Video Generation Failed"))
         _render_generation_logs(task_id)
         return
 
+    _render_result_banner(
+        "success",
+        tr("Video Generation Completed"),
+        tr("Compose Agent Success Detail"),
+    )
     st.success(tr("Video Generation Completed"))
     for warning in task.get("warnings") or []:
         if isinstance(warning, Mapping) and warning.get("code") == "sonilo_bgm_failed":
@@ -3690,11 +3725,29 @@ def _render_loomloom_script_generation(params):
     _render_loomloom_candidates()
 
 
+def _render_panel_header(icon: str, title_key: str, agent_key: str):
+    """渲染四列设置区的 Agent 风格分区标题。"""
+    title = html.escape(tr(title_key))
+    agent = html.escape(tr(agent_key))
+    st.markdown(
+        f"""
+        <div class="vga-panel-header">
+            <span class="vga-panel-header__icon" aria-hidden="true">{icon}</span>
+            <span class="vga-panel-header__text">
+                <span class="vga-panel-header__title">{title}</span>
+                <span class="vga-panel-header__agent">{agent}</span>
+            </span>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
 def _render_script_settings(panel, params):
     """渲染文案设置并更新生成参数。"""
     with panel:
         with st.container(border=True):
-            st.write(tr("Video Script Settings"))
+            _render_panel_header("📝", "Video Script Settings", "Panel Agent Script")
             params.video_subject = st.text_area(
                 tr("Video Subject"),
                 placeholder=tr("Video Subject Placeholder"),
@@ -3862,7 +3915,7 @@ def _render_video_settings(panel, params):
     uploaded_files = []
     with panel:
         with st.container(border=True):
-            st.write(tr("Video Settings"))
+            _render_panel_header("🎞️", "Video Settings", "Panel Agent Material")
             video_concat_modes = [
                 (tr("Sequential"), "sequential"),
                 (tr("Random"), "random"),
@@ -4972,7 +5025,7 @@ def _render_audio_settings(panel, params):
     """渲染音频设置并返回上传音频与当前配音模式。"""
     with panel:
         with st.container(border=True):
-            st.write(tr("Audio Settings"))
+            _render_panel_header("🗣️", "Audio Settings", "Panel Agent Voice")
 
             # 配音方式是音频设置的一级状态，负责明确区分自动配音、用户上传和无配音。
             # 旧配置没有 voice_mode 时，根据原 tts_server 的无配音哨兵保持兼容。
@@ -5482,7 +5535,7 @@ def _render_subtitle_settings(panel, params):
     """渲染字幕设置并更新生成参数。"""
     with panel:
         with st.container(border=True):
-            st.write(tr("Subtitle Settings"))
+            _render_panel_header("📜", "Subtitle Settings", "Panel Agent Subtitle")
             st.session_state.setdefault(
                 "subtitle_enabled_checkbox",
                 _saved_ui_bool(

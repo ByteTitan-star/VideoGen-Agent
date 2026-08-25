@@ -32,7 +32,19 @@
 
 ## 界面预览
 
-<h4 align="center">WebUI</h4>
+当前 WebUI 已品牌化为 VideoGen-Agent：
+
+| 区域 | 你看到的内容 |
+| --- | --- |
+| 顶部栏 | VG Logo、项目名、版本号、任务管理 / 设置 |
+| Agent 链路 | 脚本 → 素材 → 配音 → 字幕 → 合成 → 发布 |
+| 四列面板 | Script / Material / Voice / Subtitle Agent 分区标题 |
+| 结果区 | Compose Agent 状态条（生成中 / 成功 / 失败） |
+| 侧栏 | 关于本项目、快速上手、GitHub 入口 |
+
+上游截图仅作功能参考（布局已改）：
+
+<h4 align="center">WebUI（上游参考）</h4>
 
 ![](docs/webui.jpg)
 
@@ -66,6 +78,8 @@
 4. 底部醒目的「生成视频」主按钮  
 
 首次使用请在「设置」中配置 LLM 与素材源 API Key。
+
+## 配置要求
 
 - 系统：Windows 10、macOS 11+、主流 Linux
 - Python **3.11+**（推荐 3.11）
