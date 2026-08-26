@@ -1,4 +1,4 @@
-﻿# VideoGen-Agent Docker image
+# VideoGen-Agent Docker image
 # Agent-oriented AI short-video generation (derived from MoneyPrinterTurbo, MIT)
 FROM python:3.11-slim-bullseye
 

@@ -1,4 +1,4 @@
-﻿import hashlib
+import hashlib
 import html
 import json
 import math
@@ -899,7 +899,10 @@ def _open_task_path(task_path):
         return
     if _is_headless_server():
         # storage 目录通常以卷挂载映射回宿主机，提示相对路径即可定位文件。
-        rel_path = os.path.relpath(normalized_path, os.path.dirname(tasks_root))
+        # 统一使用正斜杠，避免 Windows 上 relpath 反斜杠导致提示与测试不一致。
+        rel_path = Path(normalized_path).relative_to(
+            Path(tasks_root).parent
+        ).as_posix()
         st.toast(f"{tr('Open Task Folder')}: ./storage/{rel_path}", icon="📂")
         return
     webbrowser.open(f"file://{normalized_path}")

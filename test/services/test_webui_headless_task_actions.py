@@ -1,4 +1,6 @@
+import os
 import sys
+from collections import namedtuple
 from pathlib import Path
 from unittest.mock import patch
 
@@ -11,6 +13,10 @@ from app.utils import utils
 
 ROOT_DIR = Path(__file__).parent.parent.parent
 WEBUI_MAIN = ROOT_DIR / "webui" / "Main.py"
+_FakeUnameResult = namedtuple(
+    "uname_result",
+    ("sysname", "nodename", "release", "version", "machine"),
+)
 
 
 @pytest.fixture
@@ -29,6 +35,15 @@ def headless_task_app(tmp_path, monkeypatch):
     monkeypatch.setattr(sys, "platform", "linux")
     monkeypatch.delenv("DISPLAY", raising=False)
     monkeypatch.delenv("WAYLAND_DISPLAY", raising=False)
+    if not hasattr(os, "uname"):
+        # NumPy 在 linux platform 下会调用 os.uname()，Windows 宿主没有该 API。
+        # 同时兼容解包与 ``.release`` 属性访问。
+        monkeypatch.setattr(
+            os,
+            "uname",
+            lambda: _FakeUnameResult("Linux", "node", "5.10.0", "#1", "x86_64"),
+            raising=False,
+        )
 
     # AppTest 会多次重新执行页面脚本；配置保存必须在整个测试生命周期内保持
     # 隔离，防止控件初始化意外写入开发者的 config.toml。

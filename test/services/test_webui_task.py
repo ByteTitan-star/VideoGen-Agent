@@ -216,6 +216,8 @@ def test_completed_task_renders_subject_named_video_download(
         "st": fake_st,
         "tr": lambda key: key,
         "_render_generation_logs": lambda _task_id: None,
+        "_render_result_banner": lambda *_args, **_kwargs: None,
+        "_render_agent_progress_pipeline": lambda _task: None,
     }
     module = ast.fix_missing_locations(ast.Module(body=selected_nodes, type_ignores=[]))
     exec(compile(module, str(WEBUI_MAIN), "exec"), namespace)
