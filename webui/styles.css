@@ -163,6 +163,60 @@ div[data-testid="stMainBlockContainer"] > div:first-child {
     border-style: dashed;
 }
 
+.vga-agent-mini {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.2rem 0.25rem;
+    max-width: 100%;
+}
+
+.vga-agent-mini__chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.35rem;
+    height: 1.35rem;
+    border-radius: 999px;
+    border: 1px solid rgba(129, 140, 248, 0.2);
+    background: rgba(15, 23, 42, 0.72);
+    font-size: 0.72rem;
+    line-height: 1;
+    opacity: 0.55;
+}
+
+.vga-agent-mini__chip--active {
+    border-color: rgba(56, 189, 248, 0.55);
+    background: rgba(14, 165, 233, 0.2);
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.15);
+    opacity: 1;
+}
+
+.vga-agent-mini__chip--done {
+    border-color: rgba(52, 211, 153, 0.4);
+    background: rgba(16, 185, 129, 0.16);
+    opacity: 1;
+}
+
+.vga-agent-mini__chip--failed {
+    border-color: rgba(248, 113, 113, 0.5);
+    background: rgba(239, 68, 68, 0.18);
+    opacity: 1;
+}
+
+.vga-agent-mini__chip--pending,
+.vga-agent-mini__chip--idle {
+    opacity: 0.45;
+}
+
+.vga-agent-mini__percent {
+    margin-left: 0.15rem;
+    color: var(--vga-text-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
 /* 四个主设置面板做成轻卡片，拉开与上游默认扁平布局的差异。 */
 div[class*="st-key-main_settings_grid"]
     > div[data-testid="stLayoutWrapper"]

@@ -39,7 +39,7 @@ Current WebUI branding:
 
 Upstream screenshots are kept only as feature references:
 
-![](docs/webui.jpg)
+![](docs/webui-preview.svg)
 
 ## Features
 

@@ -80,7 +80,7 @@
     "Compose Agent Badge": "Compose Agent",
     "Compose Agent Success Detail": "Compose Agent finished the final cut. Preview or download the video below.",
     "Task Manager Banner Title": "Task control center",
-    "Task Manager Banner Subtitle": "{count} active task(s) · track Agent pipeline progress and history",
+    "Task Manager Banner Subtitle": "{count} active task(s) · Agent stage chips in the task list",
     "Settings Banner Title": "VideoGen-Agent settings",
     "Settings Banner Subtitle": "Configure LLM, footage sources, key backup, and publishing for the Agent pipeline",
     "Update Available": "Update available: v{version}",

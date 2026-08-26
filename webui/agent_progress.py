@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import html
+from collections.abc import Callable
+
 from app.models import const
 
 VGA_AGENT_STAGE_DEFS = (
@@ -114,3 +117,30 @@ def resolve_agent_stage_statuses(task) -> list[str]:
             statuses.append("pending")
 
     return statuses
+
+
+def build_compact_agent_progress_html(
+    task,
+    label_for: Callable[[str], str],
+) -> str:
+    """Render a compact six-stage progress strip for task lists."""
+    statuses = resolve_agent_stage_statuses(task)
+    chips = []
+    for stage, status in zip(VGA_AGENT_STAGE_DEFS, statuses, strict=True):
+        label = label_for(stage["label_key"])
+        safe_label = html.escape(label)
+        chips.append(
+            '<span class="vga-agent-mini__chip '
+            f'vga-agent-mini__chip--{html.escape(status)}" '
+            f'title="{safe_label}" role="listitem" aria-label="{safe_label}">'
+            f'{stage["icon"]}</span>'
+        )
+
+    progress = max(0, min(100, int((task or {}).get("progress", 0) or 0)))
+    aria_label = html.escape(label_for("Agent Progress Title"))
+    return (
+        f'<div class="vga-agent-mini" role="list" aria-label="{aria_label}">'
+        f'{"".join(chips)}'
+        f'<span class="vga-agent-mini__percent">{progress}%</span>'
+        "</div>"
+    )

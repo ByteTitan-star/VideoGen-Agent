@@ -46,7 +46,7 @@
 
 <h4 align="center">WebUI（上游参考）</h4>
 
-![](docs/webui.jpg)
+![](docs/webui-preview.svg)
 
 <h4 align="center">API</h4>
 

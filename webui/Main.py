@@ -58,7 +58,11 @@ from app.services import task as tm
 from app.services import version_checker
 from app.utils.logging_utils import configure_terminal_logger
 from app.utils import utils
-from webui.agent_progress import VGA_AGENT_STAGE_DEFS, resolve_agent_stage_statuses
+from webui.agent_progress import (
+    VGA_AGENT_STAGE_DEFS,
+    build_compact_agent_progress_html,
+    resolve_agent_stage_statuses,
+)
 
 _FAVICON_PATH = Path(__file__).with_name("static") / "favicon.svg"
 _PAGE_ICON = str(_FAVICON_PATH) if _FAVICON_PATH.is_file() else "🎬"
@@ -835,6 +839,7 @@ def _collect_task_summaries(limit=20):
             "subject": subject,
             "state": task.get("state"),
             "cross_post_state": task.get("cross_post_state"),
+            "failed_stage": task.get("failed_stage"),
             "progress": int(task.get("progress", 0) or 0),
             "mtime": os.path.getmtime(task_path)
             if os.path.isdir(task_path)
@@ -861,6 +866,8 @@ def _collect_task_summaries(limit=20):
             or history_task.get("subject")
             or task_id,
             "state": const.TASK_STATE_PROCESSING,
+            "cross_post_state": history_task.get("cross_post_state"),
+            "failed_stage": history_task.get("failed_stage"),
             "progress": history_task.get("progress", 0),
             "mtime": active_task.get("mtime")
             or history_task.get("mtime", datetime.now().timestamp()),
@@ -1035,7 +1042,13 @@ def _render_task_table(filtered_tasks, key_prefix):
                 row_cols[0].write(_task_state_label(task["state"], has_video))
                 row_cols[1].write(_format_task_time(task["mtime"]))
                 row_cols[2].write(_format_task_subject(task["subject"]))
-                row_cols[3].write(f"{task['progress']}%")
+                if is_processing or _task_state_filter_key(task) == "failed":
+                    row_cols[3].markdown(
+                        build_compact_agent_progress_html(task, tr),
+                        unsafe_allow_html=True,
+                    )
+                else:
+                    row_cols[3].write(f"{task['progress']}%")
 
                 action_cols = row_cols[4].columns(
                     4,
