@@ -37,9 +37,11 @@ Current WebUI branding:
 | Result area | Compose Agent status banner |
 | Sidebar | About, quick start, GitHub link |
 
-Upstream screenshots are kept only as feature references:
-
 ![](docs/webui.jpg)
+
+### API Docs (Swagger)
+
+![](docs/api.jpg)
 
 ## Features
 

@@ -42,13 +42,11 @@
 | 结果区 | Compose Agent 状态条（生成中 / 成功 / 失败） |
 | 侧栏 | 关于本项目、快速上手、GitHub 入口 |
 
-上游截图仅作功能参考（布局已改）：
-
-<h4 align="center">WebUI（上游参考）</h4>
+<h4 align="center">WebUI</h4>
 
 ![](docs/webui.jpg)
 
-<h4 align="center">API</h4>
+<h4 align="center">API Docs（Swagger）</h4>
 
 ![](docs/api.jpg)
 
