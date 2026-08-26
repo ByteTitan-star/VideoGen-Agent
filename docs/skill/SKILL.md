@@ -4,7 +4,7 @@ description: Use this skill whenever the user wants to create a finished video f
 compatibility: Requires an AI agent with terminal, network, filesystem, and long-running command support. Supports macOS and Windows and uses uv exclusively.
 metadata:
   author: "ByteTitan-star"
-  version: "1.0.0"
+  version: "1.0.1"
   repository: "https://github.com/ByteTitan-star/VideoGen-Agent"
   upstream: "https://github.com/harry0703/MoneyPrinterTurbo"
 ---

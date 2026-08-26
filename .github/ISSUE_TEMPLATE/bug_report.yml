@@ -74,7 +74,7 @@ body:
       description: |
         您使用的 VideoGen-Agent 版本
         The version of VideoGen-Agent you're using
-      placeholder: v1.0.0, main, etc.
+      placeholder: v1.0.1, main, etc.
     validations:
       required: true
   - type: textarea
