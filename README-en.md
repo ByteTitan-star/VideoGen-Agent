@@ -93,7 +93,7 @@ docker compose up
 ## Agent Skill
 
 - `docs/skill/SKILL.md`
-- `docs/skill/mpt_agent.py`
+- `docs/skill/vga_agent.py` (legacy alias: `mpt_agent.py`)
 
 ## After You Start
 

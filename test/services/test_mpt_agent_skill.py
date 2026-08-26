@@ -12,13 +12,13 @@ from unittest.mock import patch
 
 
 SKILL_SCRIPT = (
-    Path(__file__).parent.parent.parent / "docs" / "skill" / "mpt_agent.py"
+    Path(__file__).parent.parent.parent / "docs" / "skill" / "vga_agent.py"
 )
 SKILL_DOCUMENT = SKILL_SCRIPT.with_name("SKILL.md")
-SPEC = importlib.util.spec_from_file_location("mpt_agent_skill", SKILL_SCRIPT)
-mpt_agent = importlib.util.module_from_spec(SPEC)
+SPEC = importlib.util.spec_from_file_location("vga_agent_skill", SKILL_SCRIPT)
+vga_agent = importlib.util.module_from_spec(SPEC)
 assert SPEC.loader is not None
-SPEC.loader.exec_module(mpt_agent)
+SPEC.loader.exec_module(vga_agent)
 
 
 MINIMAL_CONFIG = """\
@@ -57,26 +57,26 @@ class TestMptAgentSkill(unittest.TestCase):
         text = SKILL_DOCUMENT.read_text(encoding="utf-8")
 
         self.assertIn(
-            'uv run --no-project --python 3.11 python mpt_agent.py --subject',
+            'uv run --no-project --python 3.11 python vga_agent.py --subject',
             text,
         )
         self.assertIn("workdir=SKILL_DIR", text)
-        self.assertNotIn('python "<SKILL_DIR>/mpt_agent.py"', text)
+        self.assertNotIn('python "<SKILL_DIR>/vga_agent.py"', text)
 
     def test_first_run_only_requests_missing_api_keys(self):
         with tempfile.TemporaryDirectory() as temp_dir:
-            root = Path(temp_dir) / "MoneyPrinterTurbo"
+            root = Path(temp_dir) / "VideoGenAgent"
             self.create_project(root)
             output = io.StringIO()
 
             with patch.dict(os.environ, {}, clear=True), redirect_stdout(output):
-                code = mpt_agent.main(
+                code = vga_agent.main(
                     ["--subject", "人工智能如何改变生活", "--root", str(root)]
                 )
 
-            self.assertEqual(code, mpt_agent.NEEDS_INPUT_EXIT_CODE)
+            self.assertEqual(code, vga_agent.NEEDS_INPUT_EXIT_CODE)
             text = output.getvalue()
-            self.assertIn("MPT_NEEDS_INPUT", text)
+            self.assertIn("VGA_NEEDS_INPUT", text)
             self.assertIn("MISSING=moonshot_api_key", text)
             self.assertIn("MISSING=pexels_api_keys", text)
             self.assertIn("LLM_PROVIDER_OPTION=deepseek|DeepSeek|", text)
@@ -88,7 +88,7 @@ class TestMptAgentSkill(unittest.TestCase):
             self.assertNotIn("Microsoft Azure OpenAI", text)
             self.assertNotIn("xAI Grok", text)
             self.assertIn(
-                f"PEXELS_API_KEY_URL={mpt_agent.PEXELS_API_KEY_URL}", text
+                f"PEXELS_API_KEY_URL={vga_agent.PEXELS_API_KEY_URL}", text
             )
 
     def test_environment_keys_are_written_without_being_logged(self):
@@ -108,7 +108,7 @@ class TestMptAgentSkill(unittest.TestCase):
                 },
                 clear=True,
             ), redirect_stdout(output):
-                mpt_agent.apply_environment_config(config_path)
+                vga_agent.apply_environment_config(config_path)
 
             config = config_path.read_text(encoding="utf-8")
             self.assertIn('llm_provider = "deepseek"', config)
@@ -127,8 +127,8 @@ class TestMptAgentSkill(unittest.TestCase):
                 encoding="utf-8",
             )
 
-            _, default_missing = mpt_agent.missing_config(config_path, [])
-            _, pixabay_missing = mpt_agent.missing_config(
+            _, default_missing = vga_agent.missing_config(config_path, [])
+            _, pixabay_missing = vga_agent.missing_config(
                 config_path, ["--video-source", "pixabay"]
             )
 
@@ -148,8 +148,8 @@ class TestMptAgentSkill(unittest.TestCase):
             output = io.StringIO()
 
             with redirect_stdout(output):
-                provider = mpt_agent.reuse_existing_llm_provider(config_path)
-            _, missing = mpt_agent.missing_config(config_path, [])
+                provider = vga_agent.reuse_existing_llm_provider(config_path)
+            _, missing = vga_agent.missing_config(config_path, [])
 
             self.assertEqual(provider, "deepseek")
             self.assertEqual(missing, [])
@@ -163,13 +163,13 @@ class TestMptAgentSkill(unittest.TestCase):
         output = io.StringIO()
 
         with redirect_stdout(output):
-            code = mpt_agent.report_missing_config(
+            code = vga_agent.report_missing_config(
                 "deepseek", ["pexels_api_keys"]
             )
 
         text = output.getvalue()
-        self.assertEqual(code, mpt_agent.NEEDS_INPUT_EXIT_CODE)
-        self.assertIn(f"PEXELS_API_KEY_URL={mpt_agent.PEXELS_API_KEY_URL}", text)
+        self.assertEqual(code, vga_agent.NEEDS_INPUT_EXIT_CODE)
+        self.assertIn(f"PEXELS_API_KEY_URL={vga_agent.PEXELS_API_KEY_URL}", text)
         self.assertNotIn("LLM_PROVIDER_OPTIONS_BEGIN", text)
 
     def test_custom_openai_compatible_provider_requires_connection_details(self):
@@ -182,10 +182,10 @@ class TestMptAgentSkill(unittest.TestCase):
                 encoding="utf-8",
             )
 
-            provider, missing = mpt_agent.missing_config(config_path, [])
+            provider, missing = vga_agent.missing_config(config_path, [])
             output = io.StringIO()
             with redirect_stdout(output):
-                mpt_agent.report_missing_config(provider, missing)
+                vga_agent.report_missing_config(provider, missing)
 
             self.assertEqual(provider, "oneapi")
             self.assertEqual(
@@ -209,7 +209,7 @@ class TestMptAgentSkill(unittest.TestCase):
                 },
                 clear=True,
             ):
-                mpt_agent.apply_environment_config(config_path)
+                vga_agent.apply_environment_config(config_path)
 
             config = config_path.read_text(encoding="utf-8")
             self.assertIn('llm_provider = "oneapi"', config)
@@ -228,9 +228,9 @@ class TestMptAgentSkill(unittest.TestCase):
                 archive.writestr("../outside.txt", "unsafe")
 
             with zipfile.ZipFile(archive_path) as archive, self.assertRaises(
-                mpt_agent.SkillError
+                vga_agent.SkillError
             ):
-                mpt_agent._safe_extract(archive, destination)
+                vga_agent._safe_extract(archive, destination)
 
     def test_pexels_validation_filters_rejected_keys_without_logging_values(self):
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -248,18 +248,18 @@ class TestMptAgentSkill(unittest.TestCase):
 
             def validate(request, timeout):
                 self.assertEqual(
-                    request.full_url, mpt_agent.PEXELS_VALIDATION_URL
+                    request.full_url, vga_agent.PEXELS_VALIDATION_URL
                 )
                 if request.get_header("Authorization") == bad_key:
-                    raise mpt_agent.urllib.error.HTTPError(
+                    raise vga_agent.urllib.error.HTTPError(
                         request.full_url, 401, "Unauthorized", None, None
                     )
                 return self.FakeHttpResponse()
 
             with patch.object(
-                mpt_agent.urllib.request, "urlopen", side_effect=validate
+                vga_agent.urllib.request, "urlopen", side_effect=validate
             ), redirect_stdout(output):
-                valid = mpt_agent.validate_pexels_config(config_path, [])
+                valid = vga_agent.validate_pexels_config(config_path, [])
 
             config = config_path.read_text(encoding="utf-8")
             self.assertTrue(valid)
@@ -277,8 +277,8 @@ class TestMptAgentSkill(unittest.TestCase):
                 ),
                 encoding="utf-8",
             )
-            error = mpt_agent.urllib.error.HTTPError(
-                mpt_agent.PEXELS_VALIDATION_URL,
+            error = vga_agent.urllib.error.HTTPError(
+                vga_agent.PEXELS_VALIDATION_URL,
                 403,
                 "Forbidden",
                 None,
@@ -286,9 +286,9 @@ class TestMptAgentSkill(unittest.TestCase):
             )
 
             with patch.object(
-                mpt_agent.urllib.request, "urlopen", side_effect=error
+                vga_agent.urllib.request, "urlopen", side_effect=error
             ):
-                valid = mpt_agent.validate_pexels_config(config_path, [])
+                valid = vga_agent.validate_pexels_config(config_path, [])
 
             self.assertFalse(valid)
 
@@ -304,14 +304,14 @@ class TestMptAgentSkill(unittest.TestCase):
                 return SimpleNamespace(returncode=0)
 
             with (
-                patch.object(mpt_agent.shutil, "which", return_value="uv"),
-                patch.object(mpt_agent, "run_checked"),
-                patch.object(mpt_agent.uuid, "uuid4", return_value=task_id),
+                patch.object(vga_agent.shutil, "which", return_value="uv"),
+                patch.object(vga_agent, "run_checked"),
+                patch.object(vga_agent.uuid, "uuid4", return_value=task_id),
                 patch.object(
-                    mpt_agent.subprocess, "run", side_effect=finish_cli
+                    vga_agent.subprocess, "run", side_effect=finish_cli
                 ) as run_mock,
             ):
-                videos, task_dir, log_path, result_path = mpt_agent.generate_video(
+                videos, task_dir, log_path, result_path = vga_agent.generate_video(
                     root,
                     "测试主题",
                     ["--video-aspect", "16:9", "--stop-at", "script"],
@@ -325,7 +325,7 @@ class TestMptAgentSkill(unittest.TestCase):
             command = run_mock.call_args.args[0]
             voice_index = command.index("--voice-name")
             self.assertEqual(
-                command[voice_index + 1], mpt_agent.DEFAULT_VOICE_NAME
+                command[voice_index + 1], vga_agent.DEFAULT_VOICE_NAME
             )
             self.assertEqual(command[-2:], ["--stop-at", "video"])
 
@@ -342,18 +342,18 @@ class TestMptAgentSkill(unittest.TestCase):
                 return SimpleNamespace(returncode=1)
 
             with (
-                patch.object(mpt_agent.shutil, "which", return_value="uv"),
-                patch.object(mpt_agent, "run_checked"),
-                patch.object(mpt_agent.uuid, "uuid4", return_value=task_id),
-                patch.object(mpt_agent.subprocess, "run", side_effect=reject_model),
+                patch.object(vga_agent.shutil, "which", return_value="uv"),
+                patch.object(vga_agent, "run_checked"),
+                patch.object(vga_agent.uuid, "uuid4", return_value=task_id),
+                patch.object(vga_agent.subprocess, "run", side_effect=reject_model),
                 redirect_stderr(stderr),
-                self.assertRaises(mpt_agent.SkillError),
+                self.assertRaises(vga_agent.SkillError),
             ):
-                mpt_agent.generate_video(root, "测试主题", [])
+                vga_agent.generate_video(root, "测试主题", [])
 
             self.assertIn(model_error, stderr.getvalue())
             result = json.loads(
-                mpt_agent.result_manifest_path(root).read_text(encoding="utf-8")
+                vga_agent.result_manifest_path(root).read_text(encoding="utf-8")
             )
             self.assertEqual(result["status"], "failed")
 
@@ -366,21 +366,21 @@ class TestMptAgentSkill(unittest.TestCase):
         )
 
         with patch.object(
-            mpt_agent.subprocess, "run", return_value=result
+            vga_agent.subprocess, "run", return_value=result
         ), redirect_stdout(stdout), redirect_stderr(stderr):
-            mpt_agent.run_checked(["uv", "sync", "--frozen"], cwd=Path.cwd())
+            vga_agent.run_checked(["uv", "sync", "--frozen"], cwd=Path.cwd())
 
         self.assertNotIn("package-a", stdout.getvalue())
         self.assertNotIn("package-a", stderr.getvalue())
 
     def test_explicit_voice_is_not_overridden(self):
         self.assertTrue(
-            mpt_agent.has_cli_option(
+            vga_agent.has_cli_option(
                 ["--voice-name", "en-US-JennyNeural-Female"], "--voice-name"
             )
         )
         self.assertTrue(
-            mpt_agent.has_cli_option(
+            vga_agent.has_cli_option(
                 ["--voice-name=en-US-JennyNeural-Female"], "--voice-name"
             )
         )

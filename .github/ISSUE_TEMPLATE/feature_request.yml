@@ -1,10 +1,16 @@
 name: ✨ 增加功能 | Feature Request
-description: 为此项目提出一个新想法或建议 | Suggest a new idea for this project
+description: 为 VideoGen-Agent 提出新想法或建议 | Suggest a new idea for VideoGen-Agent
 title: "[Feature]: "
 labels:
   - enhancement
 
 body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前可先阅读 [README](https://github.com/ByteTitan-star/VideoGen-Agent/blob/main/README.md) 与 [Agent Skill 文档](https://github.com/ByteTitan-star/VideoGen-Agent/blob/main/docs/skill/SKILL.md)。
+        
+        Before submitting, see the [README](https://github.com/ByteTitan-star/VideoGen-Agent/blob/main/README-en.md) and [Agent Skill docs](https://github.com/ByteTitan-star/VideoGen-Agent/blob/main/docs/skill/SKILL.md).
   - type: textarea
     attributes:
       label: 需求描述 | Problem Statement

@@ -1601,6 +1601,16 @@ def _render_sidebar_about():
             "https://github.com/ByteTitan-star/VideoGen-Agent",
             use_container_width=True,
         )
+        api_host = (
+            "127.0.0.1"
+            if str(config.listen_host) in {"0.0.0.0", "::"}
+            else str(config.listen_host)
+        )
+        st.link_button(
+            tr("Open API Documentation"),
+            f"http://{api_host}:{config.listen_port}/docs",
+            use_container_width=True,
+        )
         with st.expander(tr("Quick Start Tips"), expanded=False):
             st.markdown(tr("Quick Start Tips Body"))
         st.caption(tr("About Sidebar Attribution"))

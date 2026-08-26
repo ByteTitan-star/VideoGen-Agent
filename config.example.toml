@@ -13,7 +13,7 @@ listen_port = 8080
 
 # Project branding shown in API docs and logs.
 project_name = "VideoGen-Agent"
-project_description = "Agent-oriented AI short-video generation API"
+project_description = "Agent-oriented AI short-video API: script, material, voice, subtitle, compose, and optional publish."
 project_version = "1.0.0"
 
 [app]
@@ -43,7 +43,7 @@ hide_config = false
 # independently generated script candidates. The WebUI integration is optional.
 script_generation_backend = "local"
 
-# LoomLoom Public API settings. The WebUI supports the public MoneyPrinterTurbo
+# LoomLoom Public API settings. VideoGen-Agent ships with a default public
 # SkillBot below out of the box. Configure the key in the WebUI or a private
 # config.toml, and never commit a real key. The fixed SkillBot accepts subject,
 # requirements, and candidateIndex for each row

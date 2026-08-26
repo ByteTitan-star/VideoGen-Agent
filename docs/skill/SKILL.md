@@ -31,14 +31,14 @@ Unless the user requests otherwise, generate one Chinese `9:16` portrait video w
 
 ### 1. Locate the helper
 
-Resolve `SKILL_DIR` from this `SKILL.md` file. The helper is the adjacent `mpt_agent.py`. Set the terminal tool's working directory to `SKILL_DIR` and invoke the helper by its relative filename. Do not put the absolute helper path in the command, and do not run an extra `ls` or `dir` check.
+Resolve `SKILL_DIR` from this `SKILL.md` file. The helper is the adjacent `vga_agent.py` (legacy alias: `mpt_agent.py`). Set the terminal tool's working directory to `SKILL_DIR` and invoke the helper by its relative filename. Do not put the absolute helper path in the command, and do not run an extra `ls` or `dir` check.
 
-This is required on Windows because some agent terminal validators remove backslashes from absolute paths embedded in commands. Using `mpt_agent.py` with `workdir=SKILL_DIR` avoids that failure and works on both macOS and Windows.
+This is required on Windows because some agent terminal validators remove backslashes from absolute paths embedded in commands. Using `vga_agent.py` with `workdir=SKILL_DIR` avoids that failure and works on both macOS and Windows.
 
 If the client loaded only the remote `SKILL.md`, download the helper from the official repository to a temporary directory, then use that temporary directory as the command working directory:
 
 ```text
-https://raw.githubusercontent.com/ByteTitan-star/VideoGen-Agent/main/docs/skill/mpt_agent.py
+https://raw.githubusercontent.com/ByteTitan-star/VideoGen-Agent/main/docs/skill/vga_agent.py
 ```
 
 ### 2. Run the helper
@@ -60,7 +60,7 @@ powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | ie
 Use this foreground command with `workdir=SKILL_DIR` and a timeout of at least 20 minutes:
 
 ```bash
-uv run --no-project --python 3.11 python mpt_agent.py --subject "<video topic>"
+uv run --no-project --python 3.11 python vga_agent.py --subject "<video topic>"
 ```
 
 On Windows, do not try absolute backslash paths, absolute forward-slash paths, or copies in the workspace before this relative command. If a terminal tool reports `referenced_script_path_missing`, verify that its working directory is exactly `SKILL_DIR` and retry the relative command once. Do not cycle through path variants.
@@ -81,7 +81,7 @@ LOG_FILE=<absolute path>/run-<task_id>.log
 RESULT_FILE=<absolute path>/latest-result.json
 ```
 
-`mpt_agent.py` emits `VIDEO_FILE` only after confirming that the file exists and is non-empty. Do not run another `ls`, `stat`, or file validation command.
+`vga_agent.py` emits `VIDEO_FILE` only after confirming that the file exists and is non-empty. Do not run another `ls`, `stat`, or file validation command.
 
 If the terminal reports `exitCode=0` but truncates the output or returns a history-file reference without `VGA_RESULT`, do not infer failure and do not inspect old logs. Read this file once:
 
@@ -118,7 +118,7 @@ Legacy `MPT_*` aliases are still accepted.
 
 Use `VGA_ERROR` and `LOG_FILE` to repair a recoverable problem and retry once. Ask the user only if the repair requires a new API key. If the retry fails, report the failed stage, a short error, and the log path.
 
-A terminal-tool path validation error is not a video-generation failure because the helper did not start. Correct the working directory and retry the relative command once. Never ask the user to copy `mpt_agent.py`, run commands manually, or confirm whether the agent should continue.
+A terminal-tool path validation error is not a video-generation failure because the helper did not start. Correct the working directory and retry the relative command once. Never ask the user to copy `vga_agent.py`, run commands manually, or confirm whether the agent should continue.
 
 ## Configuration and Background Fallback
 

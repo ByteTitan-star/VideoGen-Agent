@@ -71,6 +71,7 @@
     "About Sidebar Body": "VideoGen-Agent 把短视频制作拆成可解释的 Agent 流水线：从主题到成片，每一步都可配置、可复用。",
     "About Sidebar Attribution": "基于 MoneyPrinterTurbo（MIT）二次创作，保留上游致谢。",
     "Open GitHub Repository": "打开 GitHub 仓库",
+    "Open API Documentation": "打开 API 文档",
     "Quick Start Tips": "快速上手",
     "Quick Start Tips Body": "1. 打开「设置」配置大模型 API Key  \n2. 填写视频主题或脚本  \n3. 选择素材源与配音  \n4. 点击「生成视频」等待成片",
     "Panel Agent Script": "Script Agent · 文案编排",

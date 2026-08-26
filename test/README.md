@@ -39,7 +39,7 @@ uv run python -m coverage report
 ```
 
 Live provider tests are skipped by default. To run tests that may call external
-TTS or LLM services, set `MPT_RUN_INTEGRATION_TESTS=1` and provide the required
+TTS or LLM services, set `VGA_RUN_INTEGRATION_TESTS=1` (legacy: `MPT_RUN_INTEGRATION_TESTS`) and provide the required
 provider credentials.
 
 ## Adding New Tests

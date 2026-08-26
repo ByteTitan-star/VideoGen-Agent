@@ -571,7 +571,7 @@ listen_port = _cfg.get("listen_port", 8080)
 project_name = _cfg.get("project_name", "VideoGen-Agent")
 project_description = _cfg.get(
     "project_description",
-    "Agent-oriented AI short-video generation API",
+    "Agent-oriented AI short-video API: script, material, voice, subtitle, compose, and optional publish.",
 )
 project_version = _cfg.get("project_version", __version__)
 reload_debug = False

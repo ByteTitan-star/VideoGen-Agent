@@ -39,6 +39,7 @@ from app.utils import file_security, utils
 # 统一在 V1 视频路由入口执行鉴权。verify_token 会在 api_key 为空时
 # 保留现有免认证行为，只有管理员显式配置后才会影响客户端。
 router = new_router(dependencies=[Depends(base.verify_token)])
+router.tags = ["Video Generation"]
 
 _enable_redis = config.app.get("enable_redis", False)
 _redis_host = config.app.get("redis_host", "localhost")

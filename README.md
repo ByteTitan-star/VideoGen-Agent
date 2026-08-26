@@ -177,7 +177,7 @@ docker compose up
 若你的 AI Agent 支持读取本地 Skill，可参考仓库内：
 
 - `docs/skill/SKILL.md`
-- `docs/skill/mpt_agent.py`
+- `docs/skill/vga_agent.py`（兼容别名：`mpt_agent.py`）
 
 把提示词改为指向本仓库路径即可在本机完成安装、配置与生成。
 

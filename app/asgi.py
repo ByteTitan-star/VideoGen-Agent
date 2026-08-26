@@ -16,6 +16,35 @@ from app.models.exception import HttpException
 from app.router import root_api_router
 from app.utils import utils
 
+_OPENAPI_DESCRIPTION = """
+**VideoGen-Agent** exposes an agent-oriented short-video generation API.
+
+| Agent | Responsibility |
+|-------|----------------|
+| Script | Topic → script and search terms |
+| Material | Stock/local footage retrieval |
+| Voice | Narration audio (TTS or upload) |
+| Subtitle | Timed captions |
+| Compose | Final MP4 render |
+| Publish | Optional cross-platform upload |
+
+Use `/docs` for interactive OpenAPI. Task artifacts are served under `/tasks` when authentication is configured.
+
+Derived from [MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo) (MIT). See [NOTICE](https://github.com/ByteTitan-star/VideoGen-Agent/blob/main/NOTICE.md).
+""".strip()
+
+_OPENAPI_TAGS = [
+    {"name": "Health Check", "description": "Service liveness and readiness probes."},
+    {
+        "name": "Video Generation",
+        "description": "Submit and query multi-stage video generation tasks.",
+    },
+    {
+        "name": "LLM",
+        "description": "Script and keyword helpers powered by configured LLM providers.",
+    },
+]
+
 
 @asynccontextmanager
 async def application_lifespan(_: FastAPI):
@@ -71,10 +100,20 @@ def get_application() -> FastAPI:
     """
     instance = FastAPI(
         title=config.project_name,
-        description=config.project_description,
+        description=_OPENAPI_DESCRIPTION,
         version=config.project_version,
         debug=False,
         lifespan=application_lifespan,
+        contact={
+            "name": "VideoGen-Agent",
+            "url": "https://github.com/ByteTitan-star/VideoGen-Agent",
+        },
+        license_info={
+            "name": "MIT",
+            "url": "https://github.com/ByteTitan-star/VideoGen-Agent/blob/main/LICENSE",
+        },
+        openapi_tags=_OPENAPI_TAGS,
+        swagger_favicon_url="/favicon.svg",
     )
     instance.include_router(root_api_router)
     instance.add_exception_handler(HttpException, exception_handler)
