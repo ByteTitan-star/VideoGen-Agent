@@ -8,9 +8,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        提交前可先阅读 [README](https://github.com/ByteTitan-star/VideoGen-Agent/blob/main/README.md) 与 [Agent Skill 文档](https://github.com/ByteTitan-star/VideoGen-Agent/blob/main/docs/skill/SKILL.md)。
+        提交前可先阅读 [README 中文](https://github.com/ByteTitan-star/VideoGen-Agent/blob/main/README_zh.md) 与 [Agent Skill 文档](https://github.com/ByteTitan-star/VideoGen-Agent/blob/main/docs/skill/SKILL.md)。
         
-        Before submitting, see the [README](https://github.com/ByteTitan-star/VideoGen-Agent/blob/main/README-en.md) and [Agent Skill docs](https://github.com/ByteTitan-star/VideoGen-Agent/blob/main/docs/skill/SKILL.md).
+        Before submitting, see the [README (English)](https://github.com/ByteTitan-star/VideoGen-Agent/blob/main/README.md) and [Agent Skill docs](https://github.com/ByteTitan-star/VideoGen-Agent/blob/main/docs/skill/SKILL.md).
   - type: textarea
     attributes:
       label: 需求描述 | Problem Statement

@@ -9,7 +9,7 @@ build-backend = "hatchling.build"
 name = "videogen-agent"
 version = "1.0.0"
 description = "VideoGen-Agent: agent-oriented short-video generation from topic to final cut."
-readme = "README-en.md"
+readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
 dependencies = [

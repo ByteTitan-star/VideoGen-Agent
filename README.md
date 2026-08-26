@@ -1,202 +1,166 @@
-<div align="center">
-
 # VideoGen-Agent
 
-### 多阶段 AI 短视频生成 Agent 工作流
+<p align="center">
+  <a href="https://github.com/ByteTitan-star/VideoGen-Agent/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/VideoGen-v1.0.0-0ea5e9" alt="VideoGen-Agent v1.0.0" /></a>
+  <img src="https://img.shields.io/badge/python-3.11+-3776AB" alt="Python 3.11+" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT" /></a>
+  <img src="https://img.shields.io/badge/English-0A66C2" alt="English" />
+  <a href="./README_zh.md"><img src="https://img.shields.io/badge/%E4%B8%AD%E6%96%87-555555" alt="Chinese" /></a>
+</p>
 
-输入视频**主题**或**关键词**，自动完成脚本撰写、素材匹配、配音、字幕与成片合成。
+<p align="center">
+  <strong>Multi-stage AI short-video agent workflow</strong><br />
+  Topic or keywords in — script, footage, voice, subtitles, and final video out.
+</p>
 
-[![GitHub](https://img.shields.io/github/repo/ByteTitan-star/VideoGen-Agent?style=flat-square)](https://github.com/ByteTitan-star/VideoGen-Agent)
+> Turn a video topic into a publish-ready short clip through an explainable agent pipeline —
+> configure LLM, footage, voice, and subtitles in WebUI, then generate via WebUI, API, CLI, or Agent Skill.
 
-[简体中文](README.md) | [English](README-en.md) | [致谢与来源](NOTICE.md)
+<p align="center">
+  <a href="https://github.com/ByteTitan-star/VideoGen-Agent"><strong>View repository</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/ByteTitan-star/VideoGen-Agent/blob/main/docs/webui.jpg"><strong>WebUI preview</strong></a>
+  &nbsp;·&nbsp;
+  <a href="NOTICE.md"><strong>Attribution</strong></a>
+</p>
 
-</div>
+## What is VideoGen-Agent?
 
-## 原创定位
+VideoGen-Agent is an agent-oriented workspace for short-video creation. Creators start with a topic or script, move through script writing, footage matching, voice synthesis, subtitle rendering, and final composition, then receive an HD clip — with optional cross-platform publishing — through WebUI, REST API, CLI, or a local Agent Skill helper.
 
-本项目基于优秀开源项目 [MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo) 改造，
-核心引擎与其同源，但产品叙事改为 **Agent 编排**：
+The project is a branded derivative of [MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo) (MIT). The core engine is shared; the product story is **multi-agent orchestration** with a clearer, reusable pipeline.
 
-| Agent 角色 | 职责 |
+## Agent pipeline
+
+| Stage | Agent | Key output |
+| --- | --- | --- |
+| Script | Script Agent | Topic → script and search keywords |
+| Material | Material Agent | Local / stock / AI-generated footage |
+| Voice | Voice Agent | TTS narration or uploaded audio |
+| Subtitle | Subtitle Agent | Timed subtitles and styling |
+| Compose | Compose Agent | Final MP4 with BGM and effects |
+| Publish | Publish Agent | Optional upload to short-video platforms |
+
+## Product interface
+
+| WebUI workspace | API docs |
 | --- | --- |
-| Script Agent | 根据主题生成文案与素材检索关键词 |
-| Material Agent | 匹配本地/在线/AI 生成素材 |
-| Voice Agent | TTS 配音与音色选择 |
-| Subtitle Agent | 字幕时间轴与样式渲染 |
-| Compose Agent | 画面、音频、BGM 合成高清短视频 |
-| Publish Agent | 可选一键发布到短视频平台 |
+| ![WebUI](docs/webui.jpg) | ![API Swagger](docs/api.jpg) |
+| Configure agents, monitor progress, and generate from the browser. | REST endpoints for scripts, tasks, media, and downloads. |
 
-面向学习与作品集：强调可解释的流水线、可配置的 LLM/TTS/素材源，以及 WebUI / API / CLI / Skill 多入口。
+**After launch you should see:** VG brand bar · six-stage Agent pipeline · four settings panels (script / video / audio / subtitle) · live stage progress during generation · a prominent **Generate Video** action.
 
-> 法律与开源合规：见 [NOTICE.md](NOTICE.md) 与 [LICENSE](LICENSE)。请勿删除原作者版权信息。
+## Core features
 
-## 界面预览
-
-当前 WebUI 已品牌化为 VideoGen-Agent：
-
-| 区域 | 你看到的内容 |
+| Feature | Description |
 | --- | --- |
-| 顶部栏 | VG Logo、项目名、版本号、任务管理 / 设置 |
-| Agent 链路 | 脚本 → 素材 → 配音 → 字幕 → 合成 → 发布 |
-| 四列面板 | Script / Material / Voice / Subtitle Agent 分区标题 |
-| 结果区 | Compose Agent 状态条（生成中 / 成功 / 失败） |
-| 侧栏 | 关于本项目、快速上手、GitHub 入口 |
+| Multi-entry workflow | WebUI, API, CLI, and `docs/skill/vga_agent.py` Agent Skill |
+| Explainable agents | Stage chips and progress banners show what the system is doing |
+| Flexible LLM stack | OpenAI, Claude, Gemini, DeepSeek, Qwen, Ollama, LiteLLM gateways, and more |
+| Rich media sources | Pexels, Pixabay, Coverr, local uploads, and AI video providers |
+| Voice & subtitles | Edge / Azure / SiliconFlow / ElevenLabs / Fish Audio and edge or Whisper subtitles |
+| Batch generation | Generate multiple candidates and pick the best result |
+| Settings portability | Import/export presets and API-key backups (legacy MoneyPrinterTurbo compatible) |
+| Optional publishing | Upload-Post integration for TikTok, Instagram, and YouTube Shorts |
 
-<h4 align="center">WebUI</h4>
+## Requirements
 
-![](docs/webui.jpg)
+| Item | Minimum | Recommended |
+| --- | --- | --- |
+| OS | Windows 10, macOS 11+, Linux | Latest stable |
+| Python | 3.11+ | 3.11 |
+| CPU | 4 cores | 8 cores+ |
+| RAM | 4 GB | 16 GB+ |
+| GPU | Optional | Helpful for Whisper / heavy local jobs |
 
-<h4 align="center">API Docs（Swagger）</h4>
+## Quick start
 
-![](docs/api.jpg)
-
-## 功能特性
-
-- [x] **AI Agent / WebUI / API / CLI** 四种使用方式，代码按控制器、服务、模型分层
-- [x] **AI 自动生成视频脚本**，也支持自定义脚本
-- [x] 多种高清尺寸：竖屏 `1080x1920`、横屏 `1920x1080`
-- [x] **批量视频生成**，一次产出多个成片再择优
-- [x] 多语言脚本、Edge / Azure / 多云 TTS、字幕样式与背景音乐
-- [x] 本地素材 + Pexels / Pixabay / Coverr，以及 AI 文生视频素材
-- [x] 主流大模型与聚合网关（OpenAI、Claude、Gemini、DeepSeek、通义、Ollama 等）
-- [x] 可选发布到 TikTok / Instagram / YouTube Shorts
-- [x] 设置预设导入导出与 API Key 备份恢复
-
-## 作品参考
-
-以下示例视频来自上游 MoneyPrinterTurbo 公开素材库，用于演示同类流水线效果：
-
-- 竖屏/横屏样例页：[mpt-assets](https://harry0703.github.io/mpt-assets/)
-
-## 启动后你会看到
-
-1. 顶部 **VG** 品牌栏 + 版本号  
-2. **Agent 生成链路**：脚本 → 素材 → 配音 → 字幕 → 合成 → 发布  
-3. 生成时 **Agent 执行进度** 会按任务进度高亮当前阶段  
-4. 四列设置卡片：文案 / 视频 / 音频 / 字幕  
-5. 底部醒目的「生成视频」主按钮  
-
-首次使用请在「设置」中配置 LLM 与素材源 API Key。
-
-## 配置要求
-
-- 系统：Windows 10、macOS 11+、主流 Linux
-- Python **3.11+**（推荐 3.11）
-- GPU 非必须；本地 Whisper / 批量处理时建议独立显卡
-
-| 项目 | 最低 | 推荐 | 理想 |
-| ---- | ---- | ---- | ---- |
-| CPU  | 4 核 | 6–8 核 | 8 核+ |
-| RAM  | 4 GB | 8 GB | 16 GB+ |
-| GPU  | 非必须 | 4 GB+ | 8 GB+ |
-
-## 快速开始
-
-### ① 配置
-
-首次启动会根据 `config.example.toml` 自动创建 `config.toml`。
-也可在 WebUI「基础设置」中配置 LLM、素材源与 API Key。
-
-### ② 用 uv 安装依赖（推荐）
+### 1. Install
 
 ```shell
 uv python install 3.11
 uv sync --frozen
 ```
 
-不用 uv 时：
+Without `uv`:
 
 ```shell
 python3.11 -m venv .venv
-# Windows: .\.venv\Scripts\activate
-source .venv/bin/activate
+source .venv/bin/activate   # Windows: .\.venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### ③ 启动 WebUI
+Copy `config.example.toml` to `config.toml` on first run, or configure keys in WebUI **Settings**.
 
-**Windows**
+### 2. WebUI
 
 ```powershell
+# Windows
+.\webui.bat
+
+# macOS / Linux
+sh webui.sh
+```
+
+Open http://127.0.0.1:8501 and configure LLM + footage API keys before the first generation.
+
+LAN access (Windows):
+
+```powershell
+set VGA_WEBUI_HOST=0.0.0.0
 .\webui.bat
 ```
 
-局域网访问可先执行：`set VGA_WEBUI_HOST=0.0.0.0`（仍兼容 `MPT_WEBUI_HOST`）
-
-**macOS / Linux**
-
-```shell
-sh webui.sh
-# 或：VGA_WEBUI_HOST=0.0.0.0 sh webui.sh
-```
-
-浏览器打开 http://127.0.0.1:8501 （空白页时换 Chrome / Edge）
-
-启动后你会看到：
-
-1. 顶部 **VG** 品牌栏与版本号  
-2. **Agent 生成链路**：脚本 → 素材 → 配音 → 字幕 → 合成 → 发布  
-3. 生成时 **Agent 执行进度** 会按任务进度高亮当前阶段  
-4. 四列设置卡片：文案 / 视频 / 音频 / 字幕  
-5. 底部醒目的「生成视频」主按钮  
-
-首次使用请在「设置」中配置 LLM 与素材源 API Key。
-
-### ④ 启动 API
+### 3. API
 
 ```shell
 uv run python main.py
 ```
 
-文档：
+- Home: http://127.0.0.1:8080/
+- OpenAPI: http://127.0.0.1:8080/docs
+- ReDoc: http://127.0.0.1:8080/redoc
 
-- 首页（Agent 链路说明）：http://127.0.0.1:8080/
-- OpenAPI：http://127.0.0.1:8080/docs
-- ReDoc：http://127.0.0.1:8080/redoc
-
-### ⑤ 纯 CLI 生成
+### 4. CLI
 
 ```shell
-uv run python cli.py --video-subject "人工智能如何改变日常生活"
+uv run python cli.py --video-subject "How AI changes daily life"
 uv run python cli.py --help
 ```
 
-### Docker
+### 5. Docker
 
 ```shell
-# 先复制配置
-copy config.example.toml config.toml   # Windows
-# cp config.example.toml config.toml   # macOS/Linux
-
+cp config.example.toml config.toml
 docker compose up
 ```
 
-- WebUI：http://127.0.0.1:8501  
-- API 首页：http://127.0.0.1:8080/  
-- API 文档：http://127.0.0.1:8080/docs  
+- WebUI: http://127.0.0.1:8501
+- API: http://127.0.0.1:8080/docs
 
 ## Agent Skill
 
-若你的 AI Agent 支持读取本地 Skill，可参考仓库内：
+For Cursor / Claude Code style agents that can run local helpers:
 
 - `docs/skill/SKILL.md`
-- `docs/skill/vga_agent.py`（兼容别名：`mpt_agent.py`）
+- `docs/skill/vga_agent.py` (legacy alias: `mpt_agent.py`)
 
-把提示词改为指向本仓库路径即可在本机完成安装、配置与生成。
+Point the skill prompt at this repository path to install, configure, and trigger generation locally.
 
-## 语音 / 字幕 / 资源
+## Resources
 
-- **TTS**：默认 Edge TTS（WebUI 中称 Azure TTS V1），另支持 Azure V2、SiliconFlow、Gemini、MiMo、ElevenLabs、Chatterbox、Fish Audio 等
-- **字幕**：`edge`（默认，快）或 `whisper`（更准，可需 GPU）；模型可放在 `./models/whisper-large-v3`
-- **BGM**：`resource/songs`
-- **字体**：`resource/fonts`
+| Resource | Path |
+| --- | --- |
+| Background music | `resource/songs` |
+| Fonts | `resource/fonts` |
+| Whisper model (optional) | `./models/whisper-large-v3` |
 
-## 常见问题（节选）
+## FAQ
 
 <details>
-<summary>如何发布到 TikTok / Instagram / YouTube Shorts？</summary>
+<summary>How do I publish to TikTok / Instagram / YouTube Shorts?</summary>
 
-在 [Upload-Post](https://upload-post.com/) 获取 API Key，写入 `config.toml`：
+Create an API key at [Upload-Post](https://upload-post.com/) and add it to `config.toml`:
 
 ```toml
 [app]
@@ -211,17 +175,17 @@ upload_post_youtube_privacy_status = "public"
 </details>
 
 <details>
-<summary>WebUI 打不开或端口被占用？</summary>
+<summary>WebUI port already in use?</summary>
 
-`webui.sh` / `webui.bat` 会尽量自动换端口；也可检查防火墙，或改用 CLI：`uv run python cli.py --video-subject "..."`。
+`webui.bat` / `webui.sh` will try nearby ports automatically. You can also set `VGA_WEBUI_PORT` (legacy: `MPT_WEBUI_PORT`) or run the CLI instead.
 
 </details>
 
-## 致谢
+## Attribution
 
-- 上游项目：[MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo) by harry0703
-- 详细说明见 [NOTICE.md](NOTICE.md)
+- Upstream: [MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo) by harry0703
+- Details: [NOTICE.md](NOTICE.md)
 
 ## License
 
-MIT — 见 [LICENSE](LICENSE)
+MIT © ByteTitan-star, 2026 — see [LICENSE](LICENSE).

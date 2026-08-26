@@ -2,8 +2,8 @@
 
 このリポジトリは **VideoGen-Agent** にリブランドされました。
 
-- 最新ドキュメント（中文）: [README.md](README.md)
-- English: [README-en.md](README-en.md)
+- English: [README.md](README.md)
+- 简体中文: [README_zh.md](README_zh.md)
 - GitHub: https://github.com/ByteTitan-star/VideoGen-Agent
 - 上流プロジェクト: [MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo)（MIT）
 
