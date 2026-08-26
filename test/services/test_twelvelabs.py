@@ -148,8 +148,7 @@ class TestTwelveLabsService(unittest.TestCase):
 
 @unittest.skipUnless(
     integration_tests_enabled() and os.getenv("TWELVELABS_API_KEY"),
-    "live test: set VGA_RUN_INTEGRATION_TESTS=1 (legacy: MPT_RUN_INTEGRATION_TESTS) "
-    "and TWELVELABS_API_KEY to run against the real TwelveLabs API",
+    f"{INTEGRATION_SKIP_REASON}; TWELVELABS_API_KEY also required",
 )
 class TestTwelveLabsLive(unittest.TestCase):
     """Live contract check — only runs with VGA_RUN_INTEGRATION_TESTS=1 + a key."""

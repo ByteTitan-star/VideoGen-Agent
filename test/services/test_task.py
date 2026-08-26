@@ -15,8 +15,6 @@ from app.services import task as tm
 from app.models.schema import MaterialInfo, VideoParams
 from app.services.state import MemoryState, RedisState
 from app.utils import utils
-
-resources_dir = os.path.join(os.path.dirname(os.path.dirname(__file__)), "resources")
 from test.integration_env import (
     INTEGRATION_SKIP_REASON,
     REDIS_SKIP_REASON,
@@ -25,6 +23,8 @@ from test.integration_env import (
     integration_redis_host,
     integration_redis_port,
 )
+
+resources_dir = os.path.join(os.path.dirname(os.path.dirname(__file__)), "resources")
 
 
 class TestTaskService(unittest.TestCase):

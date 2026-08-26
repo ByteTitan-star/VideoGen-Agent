@@ -18,6 +18,7 @@ from app.utils import utils
 from app.services import voice as vs
 from app.services import task as task_service
 from pydub import AudioSegment
+from test.integration_env import INTEGRATION_SKIP_REASON, integration_tests_enabled
 
 temp_dir = utils.storage_dir("temp")
 
@@ -38,7 +39,6 @@ text_zh = """
 
 voice_rate=1.0
 voice_volume=1.0
-from test.integration_env import INTEGRATION_SKIP_REASON, integration_tests_enabled
                     
 class TestVoiceService(unittest.TestCase):
     def setUp(self):
