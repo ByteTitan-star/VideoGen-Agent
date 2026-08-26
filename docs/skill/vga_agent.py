@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Cross-platform installation and video generation for the VideoGen-Agent Skill."""
 
 from __future__ import annotations

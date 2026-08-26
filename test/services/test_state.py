@@ -1,4 +1,3 @@
-import os
 import sys
 import threading
 import unittest
@@ -10,6 +9,12 @@ sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 
 from app.models import const
 from app.services.state import MemoryState, RedisState
+from test.integration_env import (
+    REDIS_SKIP_REASON,
+    integration_redis_db,
+    integration_redis_host,
+    integration_redis_port,
+)
 
 
 class _FakeRedis:
@@ -190,15 +195,15 @@ class TestRedisState(unittest.TestCase):
         self.assertEqual(set(state._redis.scan_types), {"HASH"})
 
     @unittest.skipUnless(
-        os.getenv("MPT_TEST_REDIS_HOST"),
-        "MPT_TEST_REDIS_HOST not set",
+        integration_redis_host(),
+        REDIS_SKIP_REASON,
     )
     def test_real_redis_get_all_tasks_ignores_queue_keys(self):
         """真实 Redis 中的 List 队列不能被任务列表误当作 Hash 读取。"""
         state = RedisState(
-            host=os.environ["MPT_TEST_REDIS_HOST"],
-            port=int(os.getenv("MPT_TEST_REDIS_PORT", "6379")),
-            db=int(os.getenv("MPT_TEST_REDIS_DB", "15")),
+            host=integration_redis_host(),
+            port=integration_redis_port(),
+            db=integration_redis_db(),
         )
         suffix = uuid.uuid4()
         task_ids = [f"ci-list-{suffix}-{index}" for index in range(3)]
@@ -238,15 +243,15 @@ class TestRedisState(unittest.TestCase):
         self.assertFalse(state.patch_task("missing", value="ignored"))
 
     @unittest.skipUnless(
-        os.getenv("MPT_TEST_REDIS_HOST"),
-        "MPT_TEST_REDIS_HOST not set",
+        integration_redis_host(),
+        REDIS_SKIP_REASON,
     )
     def test_real_redis_patch_and_delete_are_atomic(self):
         """真实 Redis 中并发删除和局部更新不能重新创建残缺任务。"""
         state = RedisState(
-            host=os.environ["MPT_TEST_REDIS_HOST"],
-            port=int(os.getenv("MPT_TEST_REDIS_PORT", "6379")),
-            db=int(os.getenv("MPT_TEST_REDIS_DB", "15")),
+            host=integration_redis_host(),
+            port=integration_redis_port(),
+            db=integration_redis_db(),
         )
 
         for _ in range(50):

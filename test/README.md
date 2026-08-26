@@ -1,4 +1,4 @@
-﻿# VideoGen-Agent Test Directory
+# VideoGen-Agent Test Directory
 
 This directory contains unit tests for **VideoGen-Agent**
 (derived from MoneyPrinterTurbo).
@@ -41,6 +41,9 @@ uv run python -m coverage report
 Live provider tests are skipped by default. To run tests that may call external
 TTS or LLM services, set `VGA_RUN_INTEGRATION_TESTS=1` (legacy: `MPT_RUN_INTEGRATION_TESTS`) and provide the required
 provider credentials.
+
+Redis-backed tests use `VGA_TEST_REDIS_HOST` (legacy: `MPT_TEST_REDIS_HOST`), with optional
+`VGA_TEST_REDIS_PORT` / `VGA_TEST_REDIS_DB` (defaults: `6379` / `15`).
 
 ## Adding New Tests
 

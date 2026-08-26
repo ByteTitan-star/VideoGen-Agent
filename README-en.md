@@ -1,4 +1,4 @@
-﻿<div align="center">
+<div align="center">
 
 # VideoGen-Agent
 
@@ -39,7 +39,7 @@ Current WebUI branding:
 
 Upstream screenshots are kept only as feature references:
 
-![](docs/webui-preview.svg)
+![](docs/webui.jpg)
 
 ## Features
 

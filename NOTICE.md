@@ -1,4 +1,4 @@
-﻿# 致谢与来源说明
+# 致谢与来源说明
 
 **VideoGen-Agent** 基于开源项目
 [MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo)

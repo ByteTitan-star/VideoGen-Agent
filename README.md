@@ -1,4 +1,4 @@
-﻿<div align="center">
+<div align="center">
 
 # VideoGen-Agent
 
@@ -46,7 +46,7 @@
 
 <h4 align="center">WebUI（上游参考）</h4>
 
-![](docs/webui-preview.svg)
+![](docs/webui.jpg)
 
 <h4 align="center">API</h4>
 

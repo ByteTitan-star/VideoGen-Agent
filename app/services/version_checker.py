@@ -1,4 +1,4 @@
-﻿"""检查 VideoGen-Agent 是否存在可用的新正式版本。"""
+"""检查 VideoGen-Agent 是否存在可用的新正式版本。"""
 
 import threading
 import time

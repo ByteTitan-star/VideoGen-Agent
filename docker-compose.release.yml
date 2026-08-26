@@ -1,4 +1,4 @@
-﻿x-common-volumes: &common-volumes
+x-common-volumes: &common-volumes
   - ./config.toml:/VideoGenAgent/config.toml
   - ./storage:/VideoGenAgent/storage
 

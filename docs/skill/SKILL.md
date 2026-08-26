@@ -1,4 +1,4 @@
-﻿---
+---
 name: videogen-agent-video
 description: Use this skill whenever the user wants to create a finished video from a topic, title, idea, prompt, or script with VideoGen-Agent. Also use it when the user mentions VideoGen-Agent, MoneyPrinterTurbo, provides this Skill URL, asks an AI agent to install or configure the project, needs missing API keys identified, wants a failed generation repaired, or wants a generated MP4 located and delivered.
 compatibility: Requires an AI agent with terminal, network, filesystem, and long-running command support. Supports macOS and Windows and uses uv exclusively.

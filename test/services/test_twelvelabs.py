@@ -9,11 +9,10 @@ sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 from app.config import config
 from app.services import twelvelabs
 
-RUN_INTEGRATION_TESTS = os.environ.get("MPT_RUN_INTEGRATION_TESTS", "").lower() in {
-    "1",
-    "true",
-    "yes",
-}
+from test.integration_env import (
+    INTEGRATION_SKIP_REASON,
+    integration_tests_enabled,
+)
 
 
 class TestTwelveLabsService(unittest.TestCase):
@@ -148,12 +147,11 @@ class TestTwelveLabsService(unittest.TestCase):
 
 
 @unittest.skipUnless(
-    RUN_INTEGRATION_TESTS and os.getenv("TWELVELABS_API_KEY"),
-    "live test: set MPT_RUN_INTEGRATION_TESTS=1 and TWELVELABS_API_KEY to run "
-    "against the real TwelveLabs API",
+    integration_tests_enabled() and os.getenv("TWELVELABS_API_KEY"),
+    f"{INTEGRATION_SKIP_REASON}; TWELVELABS_API_KEY also required",
 )
 class TestTwelveLabsLive(unittest.TestCase):
-    """Live contract check — only runs with MPT_RUN_INTEGRATION_TESTS=1 + a key."""
+    """Live contract check — only runs with VGA_RUN_INTEGRATION_TESTS=1 + a key."""
 
     def setUp(self):
         self.original_app_config = dict(config.app)

@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Backward-compatible entrypoint. Prefer ``vga_agent.py`` for new integrations."""
 
 from __future__ import annotations
