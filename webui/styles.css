@@ -1,17 +1,57 @@
 :root {
-    --vga-accent: #818cf8;
-    --vga-accent-strong: #6366f1;
-    --vga-accent-soft: rgba(129, 140, 248, 0.14);
+    --vga-bg-base: #07080f;
+    --vga-bg-elevated: #121528;
+    --vga-bg-panel: rgba(18, 21, 40, 0.78);
+    --vga-bg-sidebar: rgba(10, 12, 24, 0.96);
+
+    --vga-accent: #8b5cf6;
+    --vga-accent-strong: #7c3aed;
+    --vga-accent-soft: rgba(139, 92, 246, 0.14);
+    --vga-accent-glow: rgba(139, 92, 246, 0.32);
+
+    --vga-cta: #e11d48;
+    --vga-cta-strong: #be123c;
+    --vga-cta-soft: rgba(225, 29, 72, 0.16);
+
+    --vga-info: #38bdf8;
+    --vga-success: #34d399;
+    --vga-danger: #f87171;
+
     --vga-surface: rgba(255, 255, 255, 0.04);
-    --vga-border: rgba(129, 140, 248, 0.22);
+    --vga-border: rgba(139, 92, 246, 0.22);
+    --vga-border-subtle: rgba(148, 163, 184, 0.14);
+    --vga-text: #f8fafc;
     --vga-text-muted: rgba(226, 232, 240, 0.72);
+    --vga-text-subtle: rgba(148, 163, 184, 0.88);
+
+    --vga-radius-sm: 10px;
+    --vga-radius-md: 14px;
+    --vga-radius-lg: 18px;
+    --vga-shadow-sm: 0 8px 24px rgba(2, 6, 23, 0.35);
+    --vga-shadow-md: 0 18px 40px rgba(2, 6, 23, 0.42);
+    --vga-shadow-cta: 0 14px 32px rgba(225, 29, 72, 0.3);
+    --vga-transition: 180ms ease;
+}
+
+.stApp,
+.stApp * {
+    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
 }
 
 .stApp {
+    color: var(--vga-text);
     background:
-        radial-gradient(circle at top left, rgba(99, 102, 241, 0.18), transparent 28%),
-        radial-gradient(circle at top right, rgba(14, 165, 233, 0.12), transparent 24%),
-        linear-gradient(180deg, #0b1020 0%, #111827 100%);
+        radial-gradient(circle at 12% -8%, rgba(139, 92, 246, 0.22), transparent 32%),
+        radial-gradient(circle at 88% 0%, rgba(56, 189, 248, 0.1), transparent 28%),
+        radial-gradient(circle at 50% 120%, rgba(225, 29, 72, 0.08), transparent 40%),
+        linear-gradient(180deg, var(--vga-bg-base) 0%, #0b1020 48%, #0f172a 100%);
+}
+
+div[data-testid="stMainBlockContainer"] {
+    max-width: 1320px;
+    padding-top: 0.75rem !important;
+    padding-left: 1.25rem !important;
+    padding-right: 1.25rem !important;
 }
 
 div[data-testid="stMainBlockContainer"] > div:first-child {
@@ -19,26 +59,25 @@ div[data-testid="stMainBlockContainer"] > div:first-child {
 }
 
 .st-key-top_bar {
-    margin-bottom: 0.35rem;
-    padding: 0.85rem 1rem;
+    margin-bottom: 0.65rem;
+    padding: 1rem 1.15rem;
     border: 1px solid var(--vga-border);
-    border-radius: 18px;
-    background: linear-gradient(
-        135deg,
-        rgba(21, 27, 46, 0.92) 0%,
-        rgba(15, 23, 42, 0.72) 100%
-    );
-    box-shadow: 0 18px 40px rgba(2, 6, 23, 0.28);
+    border-radius: var(--vga-radius-lg);
+    background:
+        linear-gradient(135deg, rgba(30, 27, 75, 0.55) 0%, rgba(18, 21, 40, 0.88) 100%);
+    box-shadow: var(--vga-shadow-md);
+    backdrop-filter: blur(12px);
 }
 
 .vga-pipeline {
-    margin: 0 0 1rem;
-    padding: 0.9rem 1rem 1rem;
-    border: 1px solid rgba(129, 140, 248, 0.2);
-    border-radius: 16px;
+    margin: 0 0 1.15rem;
+    padding: 1rem 1.1rem 1.05rem;
+    border: 1px solid rgba(139, 92, 246, 0.24);
+    border-radius: var(--vga-radius-md);
     background:
-        linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(14, 165, 233, 0.05)),
-        rgba(15, 23, 42, 0.45);
+        linear-gradient(135deg, rgba(139, 92, 246, 0.12), rgba(56, 189, 248, 0.05)),
+        var(--vga-bg-panel);
+    box-shadow: var(--vga-shadow-sm);
 }
 
 .vga-pipeline__header {
@@ -86,7 +125,7 @@ div[data-testid="stMainBlockContainer"] > div:first-child {
     width: 1.15rem;
     height: 1.15rem;
     border-radius: 999px;
-    background: linear-gradient(135deg, #818cf8, #4f46e5);
+    background: linear-gradient(135deg, var(--vga-accent), var(--vga-accent-strong));
     color: #fff;
     font-size: 0.7rem;
     font-weight: 700;
@@ -224,20 +263,66 @@ div[class*="st-key-main_settings_grid"]
     > div[data-testid="stColumn"]
     > div[data-testid="stVerticalBlock"] {
     height: 100%;
-    padding: 0.85rem 0.9rem 1rem;
-    border: 1px solid rgba(129, 140, 248, 0.14);
-    border-radius: 16px;
-    background: rgba(15, 23, 42, 0.38);
+    padding: 0.95rem 1rem 1.05rem;
+    border: 1px solid var(--vga-border-subtle);
+    border-radius: var(--vga-radius-md);
+    background: var(--vga-bg-panel);
+    box-shadow: var(--vga-shadow-sm);
+    transition: border-color var(--vga-transition), box-shadow var(--vga-transition);
+}
+
+div[class*="st-key-main_settings_grid"]
+    > div[data-testid="stLayoutWrapper"]
+    > div[data-testid="stHorizontalBlock"]
+    > div[data-testid="stColumn"]:hover
+    > div[data-testid="stVerticalBlock"] {
+    border-color: rgba(139, 92, 246, 0.28);
+    box-shadow: 0 12px 28px rgba(2, 6, 23, 0.38);
+}
+
+div[class*="st-key-main_settings_grid"]
+    > div[data-testid="stLayoutWrapper"]
+    > div[data-testid="stHorizontalBlock"]
+    > div[data-testid="stColumn"]:nth-child(1)
+    > div[data-testid="stVerticalBlock"] {
+    border-top: 3px solid #a78bfa;
+}
+
+div[class*="st-key-main_settings_grid"]
+    > div[data-testid="stLayoutWrapper"]
+    > div[data-testid="stHorizontalBlock"]
+    > div[data-testid="stColumn"]:nth-child(2)
+    > div[data-testid="stVerticalBlock"] {
+    border-top: 3px solid #38bdf8;
+}
+
+div[class*="st-key-main_settings_grid"]
+    > div[data-testid="stLayoutWrapper"]
+    > div[data-testid="stHorizontalBlock"]
+    > div[data-testid="stColumn"]:nth-child(3)
+    > div[data-testid="stVerticalBlock"] {
+    border-top: 3px solid #34d399;
+}
+
+div[class*="st-key-main_settings_grid"]
+    > div[data-testid="stLayoutWrapper"]
+    > div[data-testid="stHorizontalBlock"]
+    > div[data-testid="stColumn"]:nth-child(4)
+    > div[data-testid="stVerticalBlock"] {
+    border-top: 3px solid #fbbf24;
 }
 
 div[data-testid="stSidebar"] {
     background:
-        linear-gradient(180deg, rgba(99, 102, 241, 0.1), transparent 28%),
-        rgba(11, 16, 32, 0.96);
+        linear-gradient(180deg, rgba(139, 92, 246, 0.12), transparent 32%),
+        var(--vga-bg-sidebar);
+    border-right: 1px solid var(--vga-border-subtle);
 }
 
 div[data-testid="stSidebar"] > div:first-child {
-    border-right: 1px solid rgba(129, 140, 248, 0.14);
+    padding-top: 0.75rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
 }
 
 .vga-sidebar-brand {
@@ -254,8 +339,8 @@ div[data-testid="stSidebar"] > div:first-child {
     width: 2.4rem;
     height: 2.4rem;
     border-radius: 12px;
-    background: linear-gradient(135deg, #818cf8 0%, #4f46e5 100%);
-    box-shadow: 0 8px 18px rgba(79, 70, 229, 0.28);
+    background: linear-gradient(135deg, var(--vga-accent) 0%, var(--vga-accent-strong) 100%);
+    box-shadow: 0 8px 18px var(--vga-accent-glow);
     color: #fff;
     font-size: 0.85rem;
     font-weight: 800;
@@ -404,26 +489,45 @@ div[data-testid="stSidebar"] > div:first-child {
 
 button[kind="primary"] {
     border: 0 !important;
+    color: #fff !important;
     background: linear-gradient(
         135deg,
-        var(--vga-accent-strong) 0%,
-        #4f46e5 100%
+        var(--vga-cta) 0%,
+        var(--vga-cta-strong) 100%
     ) !important;
-    box-shadow: 0 10px 24px rgba(79, 70, 229, 0.28);
+    box-shadow: var(--vga-shadow-cta);
+    transition: filter var(--vga-transition), transform var(--vga-transition);
 }
 
 button[kind="primary"]:hover {
-    filter: brightness(1.05);
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+}
+
+button[kind="primary"]:focus-visible {
+    outline: 2px solid rgba(248, 113, 113, 0.65);
+    outline-offset: 2px;
+}
+
+button[kind="secondary"] {
+    border-color: var(--vga-border-subtle) !important;
+    background: rgba(15, 23, 42, 0.55) !important;
+    transition: border-color var(--vga-transition), background var(--vga-transition);
+}
+
+button[kind="secondary"]:hover {
+    border-color: rgba(139, 92, 246, 0.35) !important;
+    background: rgba(30, 27, 75, 0.45) !important;
 }
 
 /* 生成按钮做成更醒目的主行动入口 */
 div[class*="st-key-generate_video_button"] button[kind="primary"] {
-    min-height: 3rem !important;
-    border-radius: 14px !important;
-    font-size: 1.05rem !important;
+    min-height: 3.15rem !important;
+    border-radius: var(--vga-radius-md) !important;
+    font-size: 1.08rem !important;
     font-weight: 700 !important;
-    letter-spacing: 0.02em;
-    box-shadow: 0 14px 30px rgba(79, 70, 229, 0.34) !important;
+    letter-spacing: 0.03em;
+    box-shadow: var(--vga-shadow-cta) !important;
 }
 
 div[data-testid="stTabs"] button[aria-selected="true"] {
@@ -438,10 +542,6 @@ div[data-testid="stStatusWidget"],
 div[data-testid="stSkillsNudgeAnchor"],
 div[data-testid="stSkillsNudge"] {
     display: none !important;
-}
-
-div[data-testid="stMainBlockContainer"] {
-    padding-top: 0.5rem !important;
 }
 
 h1 {
@@ -502,9 +602,9 @@ div[class*="st-key-voice_mode_control"] [role="radiogroup"] > button p {
     justify-content: center;
     width: 2.75rem;
     height: 2.75rem;
-    border-radius: 14px;
-    background: linear-gradient(135deg, #818cf8 0%, #4f46e5 100%);
-    box-shadow: 0 10px 24px rgba(79, 70, 229, 0.28);
+    border-radius: var(--vga-radius-md);
+    background: linear-gradient(135deg, var(--vga-accent) 0%, var(--vga-accent-strong) 100%);
+    box-shadow: 0 10px 24px var(--vga-accent-glow);
     color: #fff;
     font-size: 0.95rem;
     font-weight: 800;
@@ -913,5 +1013,51 @@ div[class*="st-key-task_row_"] button[kind="secondary"] p {
         flex: 1 1 0 !important;
         width: auto !important;
         min-width: 1.75rem !important;
+    }
+}
+
+/* 表单控件统一暗色面板风格，提升四列设置区的视觉一致性。 */
+div[data-testid="stTextInput"] input,
+div[data-testid="stNumberInput"] input,
+div[data-testid="stTextArea"] textarea,
+div[data-baseweb="select"] > div,
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
+    border-color: var(--vga-border-subtle) !important;
+    background: rgba(7, 8, 15, 0.72) !important;
+    color: var(--vga-text) !important;
+    border-radius: var(--vga-radius-sm) !important;
+    transition: border-color var(--vga-transition), box-shadow var(--vga-transition);
+}
+
+div[data-testid="stTextInput"] input:focus,
+div[data-testid="stNumberInput"] input:focus,
+div[data-testid="stTextArea"] textarea:focus,
+div[data-baseweb="select"]:focus-within > div {
+    border-color: rgba(139, 92, 246, 0.45) !important;
+    box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.25) !important;
+}
+
+div[data-testid="stSidebar"] a[data-testid="stLinkButton"] {
+    border-color: var(--vga-border-subtle) !important;
+    background: rgba(15, 23, 42, 0.55) !important;
+}
+
+div[data-testid="stSidebar"] a[data-testid="stLinkButton"]:hover {
+    border-color: rgba(139, 92, 246, 0.35) !important;
+    background: rgba(30, 27, 75, 0.45) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    button[kind="primary"]:hover {
+        transform: none;
     }
 }

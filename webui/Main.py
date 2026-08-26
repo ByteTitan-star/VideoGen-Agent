@@ -85,7 +85,12 @@ st.set_page_config(
 # 也会让新用户误以为需要安装额外组件。这里统一隐藏 Streamlit 平台工具栏，
 # 并压缩主容器顶部留白，只保留项目自己的标题、语言选择和业务设置区域。
 style_file = Path(__file__).with_name("styles.css")
-streamlit_style = f"<style>{style_file.read_text(encoding='utf-8')}</style>"
+streamlit_style = (
+    "<style>"
+    "@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');"
+    f"{style_file.read_text(encoding='utf-8')}"
+    "</style>"
+)
 st.markdown(streamlit_style, unsafe_allow_html=True)
 # 定义资源目录
 font_dir = os.path.join(root_dir, "resource", "fonts")
