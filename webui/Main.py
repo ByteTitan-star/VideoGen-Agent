@@ -6240,12 +6240,19 @@ def _render_application():
     if not generation_submitted:
         _save_runtime_config()
 
+    api_host = (
+        "127.0.0.1"
+        if str(config.listen_host) in {"0.0.0.0", "::"}
+        else str(config.listen_host)
+    )
+    api_docs_url = f"http://{api_host}:{config.listen_port}/docs"
     st.markdown(
         f"""
         <footer class="vga-footer">
             <strong>VideoGen-Agent</strong>
             · {html.escape(tr("Brand Tagline"))}
             · <a href="https://github.com/ByteTitan-star/VideoGen-Agent" target="_blank" rel="noopener noreferrer">{html.escape(tr("Open GitHub Repository"))}</a>
+            · <a href="{html.escape(api_docs_url)}" target="_blank" rel="noopener noreferrer">{html.escape(tr("Open API Documentation"))}</a>
         </footer>
         """,
         unsafe_allow_html=True,

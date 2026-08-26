@@ -150,7 +150,11 @@ sh webui.sh
 uv run python main.py
 ```
 
-文档：http://127.0.0.1:8080/docs
+文档：
+
+- 首页（Agent 链路说明）：http://127.0.0.1:8080/
+- OpenAPI：http://127.0.0.1:8080/docs
+- ReDoc：http://127.0.0.1:8080/redoc
 
 ### ⑤ 纯 CLI 生成
 
@@ -170,7 +174,8 @@ docker compose up
 ```
 
 - WebUI：http://127.0.0.1:8501  
-- API：http://127.0.0.1:8080/docs  
+- API 首页：http://127.0.0.1:8080/  
+- API 文档：http://127.0.0.1:8080/docs  
 
 ## Agent Skill
 

@@ -74,7 +74,9 @@ uv run python cli.py --video-subject "How AI changes daily life"
 ```
 
 - WebUI: http://127.0.0.1:8501  
-- API docs: http://127.0.0.1:8080/docs  
+- API home: http://127.0.0.1:8080/  
+- OpenAPI: http://127.0.0.1:8080/docs  
+- ReDoc: http://127.0.0.1:8080/redoc  
 
 LAN access (Windows):
 
