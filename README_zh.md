@@ -1,4 +1,4 @@
-# VideoGen-Agent
+<h1 align="center">🎬 VideoGen-Agent</h1>
 
 <p align="center">
   <a href="https://github.com/ByteTitan-star/VideoGen-Agent/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/VideoGen-v1.0.0-0ea5e9" alt="VideoGen-Agent v1.0.0" /></a>
