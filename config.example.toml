@@ -14,7 +14,7 @@ listen_port = 8080
 # Project branding shown in API docs and logs.
 project_name = "VideoGen-Agent"
 project_description = "Agent-oriented AI short-video API: script, material, voice, subtitle, compose, and optional publish."
-project_version = "1.0.0"
+project_version = "1.0.1"
 
 [app]
 
