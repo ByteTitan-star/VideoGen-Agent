@@ -24,11 +24,10 @@ from app.models.llm_provider import (
 from app.models.schema import VideoScriptRequest, VideoSocialMetadataRequest
 from app.services import llm
 
-RUN_INTEGRATION_TESTS = os.environ.get("MPT_RUN_INTEGRATION_TESTS", "").lower() in {
-    "1",
-    "true",
-    "yes",
-}
+from test.integration_env import (
+    INTEGRATION_SKIP_REASON,
+    integration_tests_enabled,
+)
 
 
 class TestScriptPromptOptions(unittest.TestCase):
@@ -1714,8 +1713,8 @@ FOUNDRY_MODEL = "azure_ai/claude-sonnet-4-6"
 
 
 @unittest.skipUnless(
-    RUN_INTEGRATION_TESTS and FOUNDRY_KEY,
-    "MPT_RUN_INTEGRATION_TESTS and ANTHROPIC_FOUNDRY_API_KEY not set",
+    integration_tests_enabled() and FOUNDRY_KEY,
+    f"{INTEGRATION_SKIP_REASON} and ANTHROPIC_FOUNDRY_API_KEY not set",
 )
 class TestLiteLLMLiveIntegration(unittest.TestCase):
     def setUp(self):

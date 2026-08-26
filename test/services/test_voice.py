@@ -38,11 +38,7 @@ text_zh = """
 
 voice_rate=1.0
 voice_volume=1.0
-RUN_INTEGRATION_TESTS = os.environ.get("MPT_RUN_INTEGRATION_TESTS", "").lower() in {
-    "1",
-    "true",
-    "yes",
-}
+from test.integration_env import INTEGRATION_SKIP_REASON, integration_tests_enabled
                     
 class TestVoiceService(unittest.TestCase):
     def setUp(self):
@@ -206,8 +202,8 @@ class TestVoiceService(unittest.TestCase):
         azure_tts_v1.assert_called_once()
 
     @unittest.skipUnless(
-        RUN_INTEGRATION_TESTS,
-        "MPT_RUN_INTEGRATION_TESTS not set",
+        integration_tests_enabled(),
+        INTEGRATION_SKIP_REASON,
     )
     def test_siliconflow(self):
         # SiliconFlow 的 API Key 存在 [siliconflow].api_key 中，运行时代码也是从
@@ -244,8 +240,8 @@ class TestVoiceService(unittest.TestCase):
         self.loop.run_until_complete(_do())
     
     @unittest.skipUnless(
-        RUN_INTEGRATION_TESTS,
-        "MPT_RUN_INTEGRATION_TESTS not set",
+        integration_tests_enabled(),
+        INTEGRATION_SKIP_REASON,
     )
     def test_azure_tts_v1(self):
         voice_name = "zh-CN-XiaoyiNeural-Female"
@@ -366,8 +362,8 @@ class TestVoiceService(unittest.TestCase):
         self.assertLess(elapsed, 2)
 
     @unittest.skipUnless(
-        RUN_INTEGRATION_TESTS,
-        "MPT_RUN_INTEGRATION_TESTS not set",
+        integration_tests_enabled(),
+        INTEGRATION_SKIP_REASON,
     )
     def test_azure_tts_v2(self):
         if not vs.config.azure.get("speech_key") or not vs.config.azure.get("speech_region"):
