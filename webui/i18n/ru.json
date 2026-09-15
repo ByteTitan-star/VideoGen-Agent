@@ -281,6 +281,7 @@
         "Cache Cleanup Completed": "Очистка завершена: удалено {count} файлов, освобождено {size}.",
         "Cache Cleanup Completed With Failures": "Очистка частично завершена: удалено {count} файлов, освобождено {size}; не удалось удалить {failed} файлов.",
         "Settings": "Настройки",
+        "Provider Configuration Help": "Помощь по настройке",
         "Onboarding Model Settings Title": "Шаг 1: Настройте модель ИИ",
         "Onboarding Model Settings Description": "После тура откройте настройки, выберите провайдера, укажите API Key, Base URL и модель, затем проверьте подключение.",
         "Onboarding Creation Settings Title": "Шаг 2: Настройте видео",

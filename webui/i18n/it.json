@@ -285,6 +285,7 @@
         "Cache Cleanup Completed": "Pulizia della cache completata: eliminati {count} file e liberati {size}.",
         "Cache Cleanup Completed With Failures": "Pulizia della cache parzialmente completata: eliminati {count} file e liberati {size}; impossibile eliminare {failed} file.",
         "Settings": "Impostazioni",
+        "Provider Configuration Help": "Guida alla configurazione",
         "Onboarding Model Settings Title": "Passaggio 1: Configura il modello di IA",
         "Onboarding Model Settings Description": "Al termine del tour, apri Impostazioni per scegliere un provider, inserire la chiave API, il Base URL e il nome del modello, quindi verifica la connessione.",
         "Onboarding Creation Settings Title": "Passaggio 2: Configura il video",

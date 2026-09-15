@@ -285,6 +285,7 @@
         "Cache Cleanup Completed": "Đã dọn bộ nhớ đệm: xóa {count} tệp và giải phóng {size}.",
         "Cache Cleanup Completed With Failures": "Đã dọn một phần: xóa {count} tệp, giải phóng {size}; không thể xóa {failed} tệp.",
         "Settings": "Cài đặt",
+        "Provider Configuration Help": "Hướng dẫn cấu hình",
         "Onboarding Model Settings Title": "Bước 1: Cấu hình mô hình AI",
         "Onboarding Model Settings Description": "Sau hướng dẫn, mở Cài đặt, chọn nhà cung cấp, nhập API Key, Base URL và tên mô hình, rồi kiểm tra kết nối.",
         "Onboarding Creation Settings Title": "Bước 2: Cấu hình video",

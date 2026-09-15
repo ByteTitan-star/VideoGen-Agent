@@ -288,6 +288,7 @@
         "Cache Cleanup Completed": "Cache bereinigt: {count} Dateien gelöscht und {size} freigegeben.",
         "Cache Cleanup Completed With Failures": "Cache teilweise bereinigt: {count} Dateien gelöscht, {size} freigegeben; {failed} Dateien konnten nicht gelöscht werden.",
         "Settings": "Einstellungen",
+        "Provider Configuration Help": "Konfigurationshilfe",
         "Onboarding Model Settings Title": "Schritt 1: KI-Modell einrichten",
         "Onboarding Model Settings Description": "Öffnen Sie nach der Tour die Einstellungen, wählen Sie einen Anbieter, tragen Sie API-Key, Basis-URL und Modell ein und testen Sie die Verbindung.",
         "Onboarding Creation Settings Title": "Schritt 2: Video konfigurieren",
