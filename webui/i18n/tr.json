@@ -283,6 +283,7 @@
         "Cache Cleanup Completed": "Önbellek temizlendi: {count} dosya silindi ve {size} boşaltıldı.",
         "Cache Cleanup Completed With Failures": "Önbellek kısmen temizlendi: {count} dosya silindi, {size} boşaltıldı; {failed} dosya silinemedi.",
         "Settings": "Ayarlar",
+        "Provider Configuration Help": "Yapılandırma yardımı",
         "Onboarding Model Settings Title": "1. Adım: AI modelini ayarlayın",
         "Onboarding Model Settings Description": "Turdan sonra Ayarlar'ı açın, bir sağlayıcı seçin, API Key, Base URL ve model adını girin ve bağlantıyı test edin.",
         "Onboarding Creation Settings Title": "2. Adım: Videoyu yapılandırın",

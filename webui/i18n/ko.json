@@ -285,6 +285,7 @@
         "Cache Cleanup Completed": "캐시 정리 완료: 파일 {count}개를 삭제하고 {size}를 확보했습니다.",
         "Cache Cleanup Completed With Failures": "캐시 정리가 일부 완료되었습니다: 파일 {count}개를 삭제하고 {size}를 확보했으며, {failed}개는 삭제하지 못했습니다.",
         "Settings": "설정",
+        "Provider Configuration Help": "설정 도움말",
         "Onboarding Model Settings Title": "1단계: AI 모델 설정",
         "Onboarding Model Settings Description": "둘러보기가 끝나면 설정을 열어 Provider를 선택하고 API 키, Base URL, 모델 이름을 입력한 뒤 연결을 테스트하세요.",
         "Onboarding Creation Settings Title": "2단계: 영상 설정",

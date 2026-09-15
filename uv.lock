@@ -2793,18 +2793,6 @@ wheels = [
 ]
 
 [[package]]
-name = "streamlit-tour"
-version = "1.1.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "streamlit" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/f1/58/a5b31838ff8ac81ba8220c4abc057b9d9b0cfc1e78dbd4a6904cf6bba22a/streamlit_tour-1.1.0.tar.gz", hash = "sha256:034712c8e7c13743c7af4eb2163ecfa8c41ffd969e9def1ec992bef3d91b62d9", size = 32157, upload-time = "2026-04-09T12:54:32.077Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/8f/a4/00dd225f3e55587ecf02e8bcf575e164e94bdfb4e9e7042a9fccb7a5461e/streamlit_tour-1.1.0-py3-none-any.whl", hash = "sha256:595a3f463dfe6779031b5540910928462a4c2bd0c8554bb210cfe9a9dcd9ff97", size = 31213, upload-time = "2026-04-09T12:54:30.825Z" },
-]
-
-[[package]]
 name = "sympy"
 version = "1.14.0"
 source = { registry = "https://pypi.org/simple" }
@@ -3041,7 +3029,6 @@ dependencies = [
     { name = "requests" },
     { name = "socksio" },
     { name = "streamlit" },
-    { name = "streamlit-tour" },
     { name = "uvicorn" },
 ]
 
@@ -3078,7 +3065,6 @@ requires-dist = [
     { name = "requests", specifier = "==2.33.1" },
     { name = "socksio", specifier = "==1.0.0" },
     { name = "streamlit", specifier = "==1.59.1" },
-    { name = "streamlit-tour", specifier = "==1.1.0" },
     { name = "twelvelabs", marker = "extra == 'twelvelabs'", specifier = ">=1.2.8" },
     { name = "uvicorn", specifier = "==0.32.1" },
 ]

@@ -18,7 +18,6 @@ from uuid import UUID, uuid4
 import requests
 import streamlit as st
 from loguru import logger
-from streamlit_tour import Tour
 
 # WebUI 作为独立入口运行时，需要让项目根目录优先于第三方依赖，
 # 避免依赖中的同名 app 包遮蔽 VideoGen-Agent 自己的 app 包。
@@ -71,7 +70,7 @@ st.set_page_config(
     page_title="VideoGen-Agent",
     page_icon=_PAGE_ICON,
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="collapsed",
     menu_items={
         "About": "# VideoGen-Agent\n"
         "多阶段 AI 短视频生成 Agent 工作流：主题 → 脚本 → 素材 → 配音 → 字幕 → 成片。\n\n"
@@ -103,7 +102,6 @@ locales = utils.load_locales(i18n_dir)
 DEFAULT_CHATTERBOX_BASE_URL = "http://127.0.0.1:4123/v1"
 DEFAULT_CHATTERBOX_MODEL = "chatterbox"
 DEFAULT_CHATTERBOX_VOICES = ["default-Female"]
-ONBOARDING_TOUR_KEY = "vga-onboarding-v1"
 CUSTOM_LLM_ENDPOINT_ID = "custom"
 VOICE_MODE_TTS = "tts"
 VOICE_MODE_UPLOAD = "upload"
@@ -1464,13 +1462,13 @@ def _render_brand(available_update: str | None = None):
             f'aria-label="{update_label}" title="{update_label}">'
             f"{update_label}</a>"
         )
-    st.markdown(
+    st.html(
         f"""
-        <h1 class="vga-brand">
+        <div class="vga-brand">
             <span class="vga-brand__row">
                 <span class="vga-brand__mark" aria-hidden="true">VG</span>
                 <span class="vga-brand__text">
-                    <span class="vga-brand__name">{html.escape(config.project_name)}</span>
+                    <h1 class="vga-brand__name">{html.escape(config.project_name)}</h1>
                     <span class="vga-brand__tagline">{tagline}</span>
                 </span>
                 <a class="vga-brand__version"
@@ -1481,9 +1479,8 @@ def _render_brand(available_update: str | None = None):
                    title="VideoGen-Agent on GitHub">v{html.escape(str(config.project_version))}</a>
                 {update_link}
             </span>
-        </h1>
+        </div>
         """,
-        unsafe_allow_html=True,
     )
 
 
@@ -1529,7 +1526,7 @@ def _render_agent_pipeline_block(title, subtitle, stage_statuses=None, modifier=
     modifier_class = f" vga-pipeline--{modifier}" if modifier else ""
     safe_title = html.escape(title)
     safe_subtitle = html.escape(subtitle)
-    st.markdown(
+    st.html(
         f"""
         <section class="vga-pipeline{modifier_class}" aria-label="{safe_title}">
             <div class="vga-pipeline__header">
@@ -1539,15 +1536,6 @@ def _render_agent_pipeline_block(title, subtitle, stage_statuses=None, modifier=
             <div class="vga-pipeline__stages" role="list">{"".join(chips)}</div>
         </section>
         """,
-        unsafe_allow_html=True,
-    )
-
-
-def _render_agent_pipeline():
-    """展示 Agent 工作流阶段，帮助用户理解端到端生成链路。"""
-    _render_agent_pipeline_block(
-        tr("Agent Pipeline Title"),
-        tr("Agent Pipeline Subtitle"),
     )
 
 
@@ -1574,9 +1562,9 @@ def _render_agent_progress_pipeline(task):
 
 
 def _render_sidebar_about():
-    """在侧栏展示项目定位、Agent 阶段与仓库入口。"""
+    """在侧栏保留简洁的项目说明和帮助入口。"""
     with st.sidebar:
-        st.markdown(
+        st.html(
             f"""
             <div class="vga-sidebar-brand">
                 <div class="vga-sidebar-brand__mark" aria-hidden="true">VG</div>
@@ -1586,42 +1574,25 @@ def _render_sidebar_about():
                 </div>
             </div>
             """,
-            unsafe_allow_html=True,
         )
         st.caption(tr("Brand Tagline"))
-        st.markdown(f"**{tr('About Sidebar Title')}**")
-        st.write(tr("About Sidebar Body"))
-        st.markdown(
-            "- "
-            + " → ".join(
-                [
-                    tr("Agent Stage Script"),
-                    tr("Agent Stage Material"),
-                    tr("Agent Stage Voice"),
-                    tr("Agent Stage Subtitle"),
-                    tr("Agent Stage Compose"),
-                    tr("Agent Stage Publish"),
-                ]
-            )
-        )
-        st.link_button(
-            tr("Open GitHub Repository"),
-            "https://github.com/ByteTitan-star/VideoGen-Agent",
-            use_container_width=True,
-        )
-        api_host = (
-            "127.0.0.1"
-            if str(config.listen_host) in {"0.0.0.0", "::"}
-            else str(config.listen_host)
-        )
-        st.link_button(
-            tr("Open API Documentation"),
-            f"http://{api_host}:{config.listen_port}/docs",
-            use_container_width=True,
-        )
         with st.expander(tr("Quick Start Tips"), expanded=False):
             st.markdown(tr("Quick Start Tips Body"))
-        st.caption(tr("About Sidebar Attribution"))
+            st.link_button(
+                tr("Open GitHub Repository"),
+                "https://github.com/ByteTitan-star/VideoGen-Agent",
+                use_container_width=True,
+            )
+            api_host = (
+                "127.0.0.1"
+                if str(config.listen_host) in {"0.0.0.0", "::"}
+                else str(config.listen_host)
+            )
+            st.link_button(
+                tr("Open API Documentation"),
+                f"http://{api_host}:{config.listen_port}/docs",
+                use_container_width=True,
+            )
 
 
 def _render_top_bar():
@@ -1785,66 +1756,6 @@ def tr_optional(key, fallback_language=""):
         fallback_loc = locales.get(fallback_language, {})
         value = fallback_loc.get("Translation", {}).get(key, "")
     return value if value else ""
-
-
-def render_onboarding_tour():
-    # 引导只覆盖三个稳定入口，不尝试控制 Dialog、Tabs 或业务表单。这样既能让
-    # 新用户理解完整流程，也不会把引导状态与 Streamlit 的动态组件生命周期耦合。
-    steps = [
-        Tour.bind(
-            "open_settings_dialog_button",
-            title=tr("Onboarding Model Settings Title"),
-            desc=tr("Onboarding Model Settings Description"),
-            side="bottom",
-            align="end",
-        ),
-        Tour.bind(
-            "main_settings_grid",
-            title=tr("Onboarding Creation Settings Title"),
-            desc=tr("Onboarding Creation Settings Description"),
-            side="top",
-            align="center",
-        ),
-        Tour.bind(
-            "generate_video_button",
-            title=tr("Onboarding Generate Video Title"),
-            desc=tr("Onboarding Generate Video Description"),
-            side="top",
-            align="center",
-        ),
-    ]
-
-    # streamlit-tour 1.1.0 没有在 Python 构造参数中暴露导航文案，但底层
-    # Driver.js 支持在每一步的 popover 配置中覆盖按钮文本。这里统一注入本地化
-    # 文案，并对内容做 HTML 转义，因为组件会通过 innerHTML 渲染这些字段。
-    previous_text = html.escape(tr("Onboarding Previous"))
-    next_text = html.escape(tr("Onboarding Next"))
-    done_text = html.escape(tr("Onboarding Done"))
-    for index, step in enumerate(steps):
-        step.popover["prevBtnText"] = f"&larr; {previous_text}"
-        # Driver.js 会在合并单步配置时覆盖已经替换过变量的进度模板，因此直接
-        # 写入当前步骤和总步骤数，避免页面显示未解析的 {{current}} 占位符。
-        step.popover["progressText"] = f"{index + 1} / {len(steps)}"
-        if index == len(steps) - 1:
-            step.popover["doneBtnText"] = done_text
-        else:
-            step.popover["nextBtnText"] = f"{next_text} &rarr;"
-
-    tour = Tour(
-        steps=steps,
-        key=ONBOARDING_TOUR_KEY,
-        show_progress=True,
-        animate=True,
-        overlay_opacity=0.55,
-        one_time_tour=True,
-    )
-
-    # 每个 Streamlit 会话只主动启动一次。是否已经完成则由组件通过浏览器
-    # localStorage 判断，避免页面 rerun 或普通控件交互反复弹出引导。
-    auto_start_key = f"{ONBOARDING_TOUR_KEY}-auto-started"
-    if not st.session_state.get(auto_start_key, False):
-        st.session_state[auto_start_key] = True
-        tour.start()
 
 
 def _render_generation_logs(task_id):
@@ -2792,15 +2703,6 @@ def _render_key_backup_settings(panel):
 )
 def _render_settings_dialog():
     with st.container():
-        st.markdown(
-            f"""
-            <div class="vga-panel-banner">
-                <div class="vga-panel-banner__title">{html.escape(tr("Settings Banner Title"))}</div>
-                <div class="vga-panel-banner__subtitle">{html.escape(tr("Settings Banner Subtitle"))}</div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
         # 历史 hide_config 只用于隐藏旧基础设置面板。改为固定设置入口后，该值
         # 不再有用户可见意义，统一迁移为 false，避免旧配置影响后续版本。
         _set_runtime_config("app", "hide_config", False)
@@ -2823,13 +2725,16 @@ def _render_settings_dialog():
         )
 
         with publish_config_panel:
-            st.write(tr("Automatically publish generated videos to social media using upload-post.com"))
-            st.info(
-                tr("Upload-Post Setup Guide").format(
-                    api_keys_url=UPLOAD_POST_API_KEYS_URL,
-                    manage_users_url=UPLOAD_POST_MANAGE_USERS_URL,
+            with st.expander(
+                tr_optional("Provider Configuration Help", fallback_language="en"),
+                expanded=False,
+            ):
+                st.info(
+                    tr("Upload-Post Setup Guide").format(
+                        api_keys_url=UPLOAD_POST_API_KEYS_URL,
+                        manage_users_url=UPLOAD_POST_MANAGE_USERS_URL,
+                    )
                 )
-            )
 
             is_enabled = config.app.get("upload_post_enabled", False)
             is_auto = config.app.get("upload_post_auto_upload", False)
@@ -2938,14 +2843,7 @@ def _render_settings_dialog():
                 key="llm_provider_select",
                 format_func=lambda provider_id: llm_provider_labels[provider_id],
             )
-            # 配置表单和 Provider 说明并排展示，减少长说明在窄列中的换行，
-            # 同时充分利用基础设置面板的横向空间。
-            llm_form_panel, llm_help_panel = st.columns(
-                [0.9, 1.1],
-                gap="large",
-                vertical_alignment="top",
-            )
-            llm_helper = llm_help_panel.container()
+            llm_form_panel = st.container()
             _set_runtime_config("app", "llm_provider", llm_provider)
             llm_provider_spec = get_llm_provider(llm_provider)
             if llm_provider_spec is None:
@@ -3057,8 +2955,11 @@ def _render_settings_dialog():
 
             tips = get_llm_provider_tips(llm_provider, **provider_tip_context)
             if tips:
-                with llm_helper:
-                    st.info(tips)
+                with st.expander(
+                    tr_optional("Provider Configuration Help", fallback_language="en"),
+                    expanded=False,
+                ):
+                    st.markdown(tips)
 
             st_llm_api_key = llm_api_key
             if llm_provider_spec.show_api_key:
@@ -3817,21 +3718,16 @@ def _render_loomloom_script_generation(params):
     _render_loomloom_candidates()
 
 
-def _render_panel_header(icon: str, title_key: str, agent_key: str):
-    """渲染四列设置区的 Agent 风格分区标题。"""
-    title = html.escape(tr(title_key))
-    agent = html.escape(tr(agent_key))
-    st.markdown(
+def _render_panel_header(icon: str, title_key: str):
+    """渲染设置分区标题。"""
+    title = html.escape(tr(title_key).replace("**", ""))
+    st.html(
         f"""
         <div class="vga-panel-header">
             <span class="vga-panel-header__icon" aria-hidden="true">{icon}</span>
-            <span class="vga-panel-header__text">
-                <span class="vga-panel-header__title">{title}</span>
-                <span class="vga-panel-header__agent">{agent}</span>
-            </span>
+            <span class="vga-panel-header__title">{title}</span>
         </div>
         """,
-        unsafe_allow_html=True,
     )
 
 
@@ -3839,7 +3735,7 @@ def _render_script_settings(panel, params):
     """渲染文案设置并更新生成参数。"""
     with panel:
         with st.container(border=True):
-            _render_panel_header("📝", "Video Script Settings", "Panel Agent Script")
+            _render_panel_header("📝", "Video Script Settings")
             params.video_subject = st.text_area(
                 tr("Video Subject"),
                 placeholder=tr("Video Subject Placeholder"),
@@ -4007,7 +3903,7 @@ def _render_video_settings(panel, params):
     uploaded_files = []
     with panel:
         with st.container(border=True):
-            _render_panel_header("🎞️", "Video Settings", "Panel Agent Material")
+            _render_panel_header("🎞️", "Video Settings")
             video_concat_modes = [
                 (tr("Sequential"), "sequential"),
                 (tr("Random"), "random"),
@@ -5117,7 +5013,7 @@ def _render_audio_settings(panel, params):
     """渲染音频设置并返回上传音频与当前配音模式。"""
     with panel:
         with st.container(border=True):
-            _render_panel_header("🗣️", "Audio Settings", "Panel Agent Voice")
+            _render_panel_header("🗣️", "Audio Settings")
 
             # 配音方式是音频设置的一级状态，负责明确区分自动配音、用户上传和无配音。
             # 旧配置没有 voice_mode 时，根据原 tts_server 的无配音哨兵保持兼容。
@@ -5189,7 +5085,11 @@ def _render_audio_settings(panel, params):
             if tts_mode_enabled:
                 provider_tips = get_tts_provider_tips(selected_tts_server)
                 if provider_tips:
-                    st.info(provider_tips)
+                    with st.expander(
+                        tr_optional("Provider Configuration Help", fallback_language="en"),
+                        expanded=False,
+                    ):
+                        st.markdown(provider_tips)
 
             # MiniMax 只复用下方通用“配音声音”选择器。Provider 配置函数负责
             # 刷新远端音色并返回友好文案，不再额外渲染 Voice ID 和音色下拉框。
@@ -5627,7 +5527,7 @@ def _render_subtitle_settings(panel, params):
     """渲染字幕设置并更新生成参数。"""
     with panel:
         with st.container(border=True):
-            _render_panel_header("📜", "Subtitle Settings", "Panel Agent Subtitle")
+            _render_panel_header("📜", "Subtitle Settings")
             st.session_state.setdefault(
                 "subtitle_enabled_checkbox",
                 _saved_ui_bool(
@@ -5922,7 +5822,6 @@ def _render_generation_controls(
             key="generate_video_button",
             on_click=_prepare_generation_task,
         )
-    render_onboarding_tour()
     if start_button:
         _save_runtime_config()
         task_id = st.session_state.get("pending_generation_task_id") or str(uuid4())
@@ -6200,7 +6099,6 @@ def _render_application():
     """按固定顺序渲染侧栏、顶部栏、弹窗、生成表单和任务结果。"""
     _render_sidebar_about()
     _render_top_bar()
-    _render_agent_pipeline()
 
     if st.session_state.get("settings_dialog_open", False):
         _render_settings_dialog()
@@ -6217,11 +6115,8 @@ def _render_application():
         st.success(tr("Task Configuration Loaded"))
 
     with st.container(key="main_settings_grid"):
-        panel = st.columns(4)
-    left_panel = panel[0]
-    middle_panel = panel[1]
-    audio_panel = panel[2]
-    right_panel = panel[3]
+        left_panel, middle_panel = st.columns(2, gap="large")
+        audio_panel, right_panel = st.columns(2, gap="large")
 
     params = VideoParams(video_subject="")
     params.match_materials_to_script = bool(
@@ -6249,23 +6144,6 @@ def _render_application():
     if not generation_submitted:
         _save_runtime_config()
 
-    api_host = (
-        "127.0.0.1"
-        if str(config.listen_host) in {"0.0.0.0", "::"}
-        else str(config.listen_host)
-    )
-    api_docs_url = f"http://{api_host}:{config.listen_port}/docs"
-    st.markdown(
-        f"""
-        <footer class="vga-footer">
-            <strong>VideoGen-Agent</strong>
-            · {html.escape(tr("Brand Tagline"))}
-            · <a href="https://github.com/ByteTitan-star/VideoGen-Agent" target="_blank" rel="noopener noreferrer">{html.escape(tr("Open GitHub Repository"))}</a>
-            · <a href="{html.escape(api_docs_url)}" target="_blank" rel="noopener noreferrer">{html.escape(tr("Open API Documentation"))}</a>
-        </footer>
-        """,
-        unsafe_allow_html=True,
-    )
 
 
 _render_application()

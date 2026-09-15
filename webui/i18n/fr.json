@@ -285,6 +285,7 @@
         "Cache Cleanup Completed": "Nettoyage du cache terminé : {count} fichiers supprimés et {size} libérés.",
         "Cache Cleanup Completed With Failures": "Nettoyage du cache partiellement terminé : {count} fichiers supprimés et {size} libérés ; impossible de supprimer {failed} fichiers.",
         "Settings": "Paramètres",
+        "Provider Configuration Help": "Aide à la configuration",
         "Onboarding Model Settings Title": "Étape 1 : Configurer le modèle d'IA",
         "Onboarding Model Settings Description": "Après la visite guidée, ouvrez les Paramètres pour choisir un fournisseur, entrer la clé API, l'URL de base et le nom du modèle, puis testez la connexion.",
         "Onboarding Creation Settings Title": "Étape 2 : Configurer la vidéo",

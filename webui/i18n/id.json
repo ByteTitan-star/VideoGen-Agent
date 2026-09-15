@@ -285,6 +285,7 @@
         "Cache Cleanup Completed": "Cache dibersihkan: {count} file dihapus dan {size} dibebaskan.",
         "Cache Cleanup Completed With Failures": "Cache dibersihkan sebagian: {count} file dihapus, {size} dibebaskan; {failed} file gagal dihapus.",
         "Settings": "Setelan",
+        "Provider Configuration Help": "Bantuan konfigurasi",
         "Onboarding Model Settings Title": "Langkah 1: Atur model AI",
         "Onboarding Model Settings Description": "Setelah tur selesai, buka Pengaturan, pilih penyedia, isi API Key, Base URL, dan nama model, lalu uji koneksinya.",
         "Onboarding Creation Settings Title": "Langkah 2: Atur video",
