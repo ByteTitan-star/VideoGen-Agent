@@ -73,42 +73,11 @@ def capture_webui() -> None:
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch()
             page = browser.new_page(viewport={"width": 1600, "height": 1100})
-            # Mark the one-time onboarding tour done before the first paint.
-            page.add_init_script(
-                """
-                (() => {
-                  const keys = [
-                    'vga-onboarding-v1',
-                    'streamlit-tour-vga-onboarding-v1',
-                    'stTour-vga-onboarding-v1',
-                  ];
-                  for (const key of keys) {
-                    localStorage.setItem(key, 'true');
-                  }
-                })();
-                """
-            )
             page.goto(url, wait_until="domcontentloaded", timeout=120_000)
             page.wait_for_selector("text=VideoGen-Agent", timeout=120_000)
             page.wait_for_timeout(8000)
-            # Dismiss leftover tour UI if it still appears.
-            for _ in range(4):
-                done = page.locator(
-                    "button:has-text('完成'), button:has-text('Done'), "
-                    ".driver-popover-next-btn, .driver-popover-done-btn"
-                )
-                if done.count() == 0:
-                    break
-                try:
-                    done.first.click(timeout=1500)
-                    page.wait_for_timeout(800)
-                except Exception:
-                    break
             page.evaluate(
                 """() => {
-                    document.querySelectorAll(
-                      '.driver-overlay, .driver-popover, .driver-active-element'
-                    ).forEach((el) => el.remove());
                     window.scrollTo(0, 0);
                     document.querySelectorAll('*').forEach((el) => {
                       if (el.scrollTop) el.scrollTop = 0;
